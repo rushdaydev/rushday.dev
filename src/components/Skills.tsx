@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { skills } from "@/lib/content";
+import { Reveal } from "@/components/Reveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,7 +29,6 @@ export function Skills() {
       const list = section?.querySelector<HTMLElement>(".skills-list");
       if (!section || !list) return;
 
-      const heading = section.querySelector<HTMLElement>(".skills-heading");
       const rows = gsap.utils.toArray<HTMLElement>("[data-skill-row]");
       const dividers = gsap.utils.toArray<HTMLElement>(".skill-divider");
       const hoverQuery = window.matchMedia(HOVER_QUERY);
@@ -48,11 +48,6 @@ export function Skills() {
           },
         });
         entrance
-          .from(
-            heading,
-            { y: 18, autoAlpha: 0, duration: 0.55, ease: "power2.out" },
-            0,
-          )
           .to(
             dividers,
             {
@@ -285,7 +280,12 @@ export function Skills() {
       className="section-light page-gutter py-24 md:py-36"
     >
       <div className="grid gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-16 lg:gap-20">
-        <div className="skills-heading">
+        <Reveal
+          className="skills-heading"
+          start="top 78%"
+          duration={0.55}
+          y={18}
+        >
           <p className="eyebrow !text-[#777]">04 / Capabilities</p>
           <h2 className="display section-title mt-7">
             The
@@ -298,7 +298,7 @@ export function Skills() {
             Technology is a means, not a headline. I choose a focused set of
             tools to make thoughtful digital work.
           </p>
-        </div>
+        </Reveal>
         <div className="skills-list" aria-label="Skills and tools">
           {skills.map((skill) => (
             <button

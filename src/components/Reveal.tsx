@@ -11,6 +11,9 @@ interface RevealProps {
   className?: string;
   delay?: number;
   clip?: boolean;
+  y?: number;
+  duration?: number;
+  start?: string;
 }
 
 export function Reveal({
@@ -18,8 +21,12 @@ export function Reveal({
   className = "",
   delay = 0,
   clip = false,
+  y,
+  duration = 0.7,
+  start = "top 88%",
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const offset = y ?? (clip ? 18 : 24);
   useGSAP(
     () => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -27,16 +34,16 @@ export function Reveal({
       gsap.fromTo(
         ref.current,
         clip
-          ? { clipPath: "inset(0 0 100% 0)", y: 18 }
-          : { y: 24, autoAlpha: 0 },
+          ? { clipPath: "inset(0 0 100% 0)", y: offset }
+          : { y: offset, autoAlpha: 0 },
         {
           clipPath: clip ? "inset(0 0 0% 0)" : undefined,
           y: 0,
           autoAlpha: 1,
-          duration: clip ? 1 : 0.7,
+          duration: clip ? 1 : duration,
           delay,
           ease: "power2.out",
-          scrollTrigger: { trigger: ref.current, start: "top 88%", once: true },
+          scrollTrigger: { trigger: ref.current, start, once: true },
         },
       );
     },
