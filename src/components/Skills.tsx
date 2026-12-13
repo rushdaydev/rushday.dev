@@ -11,6 +11,35 @@ gsap.registerPlugin(ScrollTrigger);
 
 const HOVER_QUERY = "(hover: hover) and (pointer: fine)";
 
+function SkillMark({ id }: { id: string }) {
+  if (id === "develop") {
+    return (
+      <>
+        <path d="M4 4h9v9H4zM19 4h9v9h-9zM4 19h9v9H4zM19 19h9v9h-9z" />
+      </>
+    );
+  }
+
+  if (id === "engineer") {
+    return <path d="M3 11h26M3 16h18M3 21h22" />;
+  }
+
+  if (id === "animate") {
+    return <path d="M3 16h18M17 11l5 5-5 5" />;
+  }
+
+  if (id === "explore") {
+    return (
+      <>
+        <circle cx="16" cy="16" r="10" />
+        <path d="M16 11v5l3 2" />
+      </>
+    );
+  }
+
+  return <path d="M16 4l11 20H5zM16 4v20" />;
+}
+
 export function Skills() {
   const root = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -31,9 +60,6 @@ export function Skills() {
         getComputedStyle(document.documentElement)
           .getPropertyValue(name)
           .trim();
-      const accent = readToken("--accent-ink");
-      const ink = readToken("--dark-ink");
-
       const rows = gsap.utils.toArray<HTMLElement>("[data-skill-row]");
       const dividers = gsap.utils.toArray<HTMLElement>(".skill-divider");
       const hoverQuery = window.matchMedia(HOVER_QUERY);
@@ -41,6 +67,8 @@ export function Skills() {
       const tapQuery = window.matchMedia("(hover: none), (pointer: coarse)");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       let entrance: ReturnType<typeof gsap.timeline> | null = null;
+      let themeTimer: ReturnType<typeof setInterval> | null = null;
+      let activeTheme = "";
 
       if (!reduceMotion.matches) {
         gsap.set(dividers, { scaleX: 0, transformOrigin: "left center" });
@@ -84,16 +112,70 @@ export function Skills() {
         return related instanceof Node && row.contains(related);
       };
 
+      const stopThemeSync = () => {
+        if (themeTimer !== null) {
+          clearInterval(themeTimer);
+          themeTimer = null;
+        }
+      };
+
+      const syncActiveTheme = () => {
+        const id = activeIdRef.current;
+        if (!id) {
+          stopThemeSync();
+          return;
+        }
+
+        const row = rows.find((item) => item.dataset.skillId === id);
+        const name = row?.querySelector<HTMLElement>(".skill-name");
+        if (!row || !name) {
+          stopThemeSync();
+          return;
+        }
+
+        const token = readToken("--accent-ink");
+        if (activeTheme === token) return;
+
+        activeTheme = token;
+        gsap.to(name, {
+          color: token,
+          duration: 0.24,
+          ease: "power2.out",
+          overwrite: "auto",
+        });
+      };
+
+      const startThemeSync = () => {
+        if (themeTimer !== null) return;
+        activeTheme = readToken("--accent-ink");
+        themeTimer = setInterval(syncActiveTheme, 200);
+      };
+
+      const preparePreview = () => {
+        rows.forEach((row) => {
+          const summary = row.querySelector<HTMLElement>(".skill-summary");
+          const mark = row.querySelector<HTMLElement>(".skill-mark");
+          const glyph = row.querySelector<HTMLElement>(".skill-glyph");
+
+          if (summary) gsap.set(summary, { autoAlpha: 0, y: 6 });
+          if (mark) gsap.set(mark, { autoAlpha: 0, y: 4, scale: 0.96 });
+          if (glyph) gsap.set(glyph, { autoAlpha: 1 });
+        });
+      };
+
       const applyState = (
         row: HTMLElement,
         active: boolean,
-        animateSummary: boolean,
+        animatePreview: boolean,
       ) => {
         if (reduceMotion.matches) return;
 
+        const accent = readToken("--accent-ink");
+        const ink = readToken("--dark-ink");
         const content = row.querySelectorAll<HTMLElement>(
           ".skill-number, .skill-name, .skill-items",
         );
+
         gsap.to(content, {
           x: active ? 8 : 0,
           duration: 0.28,
@@ -106,21 +188,46 @@ export function Skills() {
           ease: "power2.out",
           overwrite: "auto",
         });
-        if (animateSummary) {
-          gsap.to(row.querySelector(".skill-summary"), {
-            autoAlpha: active ? 1 : 0,
-            y: active ? 0 : 6,
-            duration: 0.3,
-            ease: "power2.out",
-            overwrite: "auto",
-          });
+
+        if (animatePreview) {
+          const summary = row.querySelector<HTMLElement>(".skill-summary");
+          const mark = row.querySelector<HTMLElement>(".skill-mark");
+          const glyph = row.querySelector<HTMLElement>(".skill-glyph");
+
+          if (summary) {
+            gsap.to(summary, {
+              autoAlpha: active ? 1 : 0,
+              y: active ? 0 : 6,
+              duration: 0.3,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
+          }
+          if (mark) {
+            gsap.to(mark, {
+              autoAlpha: active ? 1 : 0,
+              y: active ? 0 : 4,
+              scale: active ? 1 : 0.96,
+              duration: 0.3,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
+          }
+          if (glyph) {
+            gsap.to(glyph, {
+              autoAlpha: active ? 0 : 1,
+              duration: 0.3,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
+          }
         }
       };
 
       const activate = (
         row: HTMLElement,
         active: boolean,
-        animateSummary: boolean,
+        animatePreview: boolean,
       ) => {
         const id = row.dataset.skillId ?? null;
         if (active) {
@@ -129,29 +236,30 @@ export function Skills() {
           if (previous && previous !== id) {
             rows.forEach((other) => {
               if (other.dataset.skillId === previous) {
-                applyState(other, false, animateSummary);
+                applyState(other, false, animatePreview);
               }
             });
           }
         } else if (activeIdRef.current === id) {
           setActive(null);
         }
-        applyState(row, active, animateSummary);
+        applyState(row, active, animatePreview);
+        if (active && !reduceMotion.matches) startThemeSync();
+        else stopThemeSync();
       };
 
-      const focusIn = (row: HTMLElement) =>
-        activate(row, true, finePointer.matches);
+      const focusIn = (row: HTMLElement) => activate(row, true, true);
       const focusOut = (event: FocusEvent, row: HTMLElement) => {
         const related = event.relatedTarget;
         if (related instanceof Element) {
           const nextRow = related.closest<HTMLElement>("[data-skill-row]");
           if (nextRow && nextRow !== row) {
-            activate(row, false, finePointer.matches);
+            activate(row, false, true);
             return;
           }
         }
         if (related instanceof Node && list.contains(related)) return;
-        activate(row, false, finePointer.matches);
+        activate(row, false, true);
       };
 
       const pointerOver = contextSafe((event: Event) => {
@@ -191,7 +299,7 @@ export function Skills() {
         const row = rowFromEvent(event);
         const id = row?.dataset.skillId;
         if (!row || !id) return;
-        activate(row, activeIdRef.current !== id, finePointer.matches);
+        activate(row, activeIdRef.current !== id, true);
       });
 
       const onFocusIn = contextSafe((event: Event) => {
@@ -204,12 +312,7 @@ export function Skills() {
       });
 
       const bindHover = () => {
-        if (!reduceMotion.matches) {
-          rows.forEach((row) => {
-            const summary = row.querySelector<HTMLElement>(".skill-summary");
-            if (summary) gsap.set(summary, { autoAlpha: 0, y: 6 });
-          });
-        }
+        if (!reduceMotion.matches) preparePreview();
         list.addEventListener("pointerover", pointerOver);
         list.addEventListener("pointerout", pointerOut);
         list.addEventListener("click", toggle);
@@ -223,7 +326,11 @@ export function Skills() {
           list.removeEventListener("focusout", onFocusOut);
           rows.forEach((row) => {
             const summary = row.querySelector<HTMLElement>(".skill-summary");
+            const mark = row.querySelector<HTMLElement>(".skill-mark");
+            const glyph = row.querySelector<HTMLElement>(".skill-glyph");
             if (summary) gsap.set(summary, { clearProps: "all" });
+            if (mark) gsap.set(mark, { clearProps: "all" });
+            if (glyph) gsap.set(glyph, { clearProps: "all" });
             gsap.set(
               row.querySelectorAll(
                 ".skill-number, .skill-name, .skill-items",
@@ -235,6 +342,7 @@ export function Skills() {
       };
 
       const bindTap = () => {
+        if (!reduceMotion.matches) preparePreview();
         list.addEventListener("click", toggle);
         list.addEventListener("focusin", onFocusIn);
         list.addEventListener("focusout", onFocusOut);
@@ -242,6 +350,20 @@ export function Skills() {
           list.removeEventListener("click", toggle);
           list.removeEventListener("focusin", onFocusIn);
           list.removeEventListener("focusout", onFocusOut);
+          rows.forEach((row) => {
+            const summary = row.querySelector<HTMLElement>(".skill-summary");
+            const mark = row.querySelector<HTMLElement>(".skill-mark");
+            const glyph = row.querySelector<HTMLElement>(".skill-glyph");
+            if (summary) gsap.set(summary, { clearProps: "all" });
+            if (mark) gsap.set(mark, { clearProps: "all" });
+            if (glyph) gsap.set(glyph, { clearProps: "all" });
+            gsap.set(
+              row.querySelectorAll(
+                ".skill-number, .skill-name, .skill-items",
+              ),
+              { clearProps: "transform, color" },
+            );
+          });
         };
       };
 
@@ -261,6 +383,7 @@ export function Skills() {
       tapQuery.addEventListener("change", syncInteractions);
 
       return () => {
+        stopThemeSync();
         detachHover?.();
         detachTap?.();
         hoverQuery.removeEventListener("change", syncInteractions);
@@ -339,10 +462,26 @@ export function Skills() {
                 </span>
               </span>
               <span
-                className="skill-indicator mt-1 font-mono text-lg leading-none text-muted"
+                className="skill-indicator relative mt-1 font-mono text-lg leading-none text-muted"
                 aria-hidden="true"
               >
-                {activeId === skill.id ? "−" : "+"}
+                <span className="skill-glyph">
+                  {activeId === skill.id ? "−" : "+"}
+                </span>
+                <span className="skill-mark pointer-events-none absolute inset-0 grid place-items-center">
+                  <svg
+                    viewBox="0 0 32 32"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  >
+                    <SkillMark id={skill.id} />
+                  </svg>
+                </span>
               </span>
             </button>
           ))}

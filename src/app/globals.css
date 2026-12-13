@@ -277,6 +277,25 @@ a {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+  .skill-summary {
+    opacity: 0;
+  }
+  .skill-row[data-active="true"] .skill-summary {
+    opacity: 1;
+  }
+  .skill-mark {
+    opacity: 0;
+    transform: none;
+  }
+  .skill-row[data-active="true"] .skill-mark {
+    opacity: 1;
+  }
+  .skill-glyph {
+    opacity: 1;
+  }
+  .skill-row[data-active="true"] .skill-glyph {
+    opacity: 0;
+  }
 }
 
 .site-shell::before {
@@ -477,6 +496,23 @@ a {
 }
 .skill-row[data-active="true"] .skill-name {
   color: var(--accent-ink);
+}
+.skill-row[data-active="true"] .skill-indicator {
+  color: var(--accent-ink);
+}
+.skill-mark {
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+}
+.skill-glyph {
+  opacity: 1;
+}
+.skill-row[data-active="true"] .skill-mark {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.skill-row[data-active="true"] .skill-glyph {
+  opacity: 0;
 }
 .skill-row:focus-visible {
   outline-color: var(--accent-ink);
