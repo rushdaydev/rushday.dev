@@ -2,15 +2,9 @@
 
 ## This is NOT the Next.js you know
 
-## Code Formatting Rules
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-- Always follow the project's existing code style.
-- Use Prettier for all TypeScript and TSX files.
-- Never write entire React components in a single line.
-- Use proper indentation and readable JSX formatting.
-- Keep components, props, and nested elements properly structured.
-- Run formatting before considering implementation complete.
-- Do not modify unrelated files during formatting.
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
 
