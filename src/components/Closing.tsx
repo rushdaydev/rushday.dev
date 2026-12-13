@@ -51,7 +51,7 @@ export function Contact() {
         <h2 className="display mt-8 text-[clamp(3.5rem,12vw,11rem)]">
           Let’s make
           <br />
-          it <span className="text-[#FA5D29]">matter.</span>
+          it <span className="text-accent">matter.</span>
         </h2>
       </Reveal>
       <div className="mt-10 flex flex-col justify-between gap-8 border-t border-white/20 py-6 md:mt-14 md:flex-row md:items-end">
@@ -59,7 +59,7 @@ export function Contact() {
           <a
             ref={button}
             href={`mailto:${profile.email}`}
-            className="contact-email group inline-flex min-h-12 items-center gap-3 border-b border-white/30 pb-2 text-lg transition-colors hover:border-[#FA5D29] hover:text-[#FA5D29] md:text-2xl"
+            className="contact-email group inline-flex min-h-12 items-center gap-3 border-b border-white/30 pb-2 text-lg transition-colors hover:border-accent hover:text-accent md:text-2xl"
           >
             {profile.email}
             <ArrowUpRight
@@ -88,7 +88,7 @@ export function Contact() {
         </div>
         <a
           href="#top"
-          className="min-h-11 self-start font-mono text-[10px] uppercase tracking-widest text-white/50 transition-colors hover:text-[#FA5D29] md:self-auto"
+          className="min-h-11 self-start font-mono text-[10px] uppercase tracking-widest text-white/50 transition-colors hover:text-accent md:self-auto"
         >
           Back to top ↑
         </a>

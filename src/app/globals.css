@@ -79,7 +79,6 @@ body {
   color: var(--ink);
 }
 a {
-  color: inherit;
   text-decoration: none;
 }
 button,
@@ -233,10 +232,10 @@ a {
     transform: translateY(0);
   }
   .skill-row[data-active="true"] .skill-name {
-    color: var(--accent);
+    color: var(--accent-ink);
   }
   .skill-row[data-active="true"] .skill-indicator {
-    color: var(--accent);
+    color: var(--accent-ink);
   }
   .skill-divider {
     display: none;

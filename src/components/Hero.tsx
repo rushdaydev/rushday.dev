@@ -63,11 +63,11 @@ export function Hero() {
         className="hero-ornament absolute right-[8%] top-[22%] hidden h-24 w-24 rounded-full border border-white/10 md:block"
         aria-hidden="true"
       >
-        <span className="absolute inset-[35%] rounded-full bg-[#FA5D29]" />
+        <span className="absolute inset-[35%] rounded-full bg-accent" />
       </div>
       <div className="hero-meta mb-8 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[.16em] text-white/50 md:mb-12 md:text-xs">
         <p className="flex items-center gap-2">
-          <Circle size={8} fill="#FA5D29" stroke="#FA5D29" aria-hidden="true" />{" "}
+          <Circle size={8} className="text-accent" fill="currentColor" stroke="currentColor" aria-hidden="true" />{" "}
           Available for selected projects
         </p>
         <p>
@@ -81,7 +81,7 @@ export function Hero() {
         <span className="word-mask hero-line">
           <span>digital</span>
         </span>
-        <span className="word-mask hero-line text-[#FA5D29]">
+        <span className="word-mask hero-line text-accent">
           <span>experiences.</span>
         </span>
       </h1>
@@ -92,10 +92,10 @@ export function Hero() {
         </p>
         <a
           href="#about"
-          className="group inline-flex min-h-12 items-center gap-3 self-start font-mono text-[11px] uppercase tracking-widest text-white transition-colors hover:text-[#FA5D29]"
+          className="group inline-flex min-h-12 items-center gap-3 self-start font-mono text-[11px] uppercase tracking-widest text-white transition-colors hover:text-accent"
         >
           SCROLL TO EXPLORE{" "}
-          <span className="grid size-10 place-items-center rounded-full border border-white/30 transition-all group-hover:border-[#FA5D29] group-hover:bg-[#FA5D29] group-hover:text-black">
+          <span className="grid size-10 place-items-center rounded-full border border-white/30 transition-all group-hover:border-accent group-hover:bg-accent group-hover:text-ink">
             <ArrowDown size={16} />
           </span>
           <span className="sr-only">Scroll to about section</span>
@@ -104,7 +104,7 @@ export function Hero() {
       <a
         href="#work"
         aria-label="Explore selected work"
-        className="absolute bottom-10 right-[8%] hidden text-white/30 transition-colors hover:text-[#FA5D29] md:block"
+        className="absolute bottom-10 right-[8%] hidden text-white/30 transition-colors hover:text-accent md:block"
       >
         <ArrowUpRight size={28} />
       </a>

@@ -73,7 +73,7 @@ export function Playground() {
         <div>
           <p className="eyebrow">03 / Creative playground</p>
           <h2 className="display mt-5 text-5xl md:text-7xl">
-            A little <span className="text-[#FA5D29]">curiosity.</span>
+            A little <span className="text-accent">curiosity.</span>
           </h2>
         </div>
         <span className="eyebrow hidden md:block">POINTER STUDY Nº 01</span>

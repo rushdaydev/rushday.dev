@@ -11,7 +11,7 @@ export default function Home() {
     <div className="site-shell">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-[#FA5D29] focus:p-3 focus:text-black"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-accent focus:p-3 focus:text-ink"
       >
         Skip to content
       </a>

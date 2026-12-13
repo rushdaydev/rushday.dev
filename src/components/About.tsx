@@ -9,13 +9,13 @@ export function About() {
       <div className="grid gap-12 md:grid-cols-[.85fr_1.15fr] md:gap-20">
         <div className="about-portrait-grid">
           <Reveal>
-            <p className="eyebrow !text-[#777]">01 / A little about me</p>
+            <p className="eyebrow">01 / A little about me</p>
             <h2 className="display section-title mt-8">
               Design
               <br />
               meets
               <br />
-              <span className="text-[#FA5D29]">delivery.</span>
+              <span className="text-accent-ink">delivery.</span>
             </h2>
           </Reveal>
           <Reveal className="about-portrait-wrap" delay={0.08} clip>
@@ -40,7 +40,7 @@ export function About() {
               I’m Rusydi—a developer who cares about how digital things work{" "}
               <em className="font-serif">and</em> how they make people feel.
             </p>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-black/60">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/60">
               From responsive web interfaces to code-driven motion and video, I
               bring design thinking and operational discipline to every build.
               Before code, I worked in telecom infrastructure—where clarity and
@@ -49,7 +49,7 @@ export function About() {
           </div>
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex min-h-12 items-center gap-3 self-start border-b border-black/30 pb-2 font-mono text-xs uppercase tracking-widest transition-colors hover:border-[#FA5D29] hover:text-[#FA5D29]"
+            className="inline-flex min-h-12 items-center gap-3 self-start text-ink border-b border-ink/30 pb-2 font-mono text-xs uppercase tracking-widest transition-colors hover:border-accent-ink hover:text-accent-ink"
           >
             More about my approach <ArrowUpRight size={16} />
           </a>

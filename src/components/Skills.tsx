@@ -9,8 +9,6 @@ import { Reveal } from "@/components/Reveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ACCENT = "#FA5D29";
-const INK = "#222222";
 const HOVER_QUERY = "(hover: hover) and (pointer: fine)";
 
 export function Skills() {
@@ -28,6 +26,13 @@ export function Skills() {
       const section = root.current;
       const list = section?.querySelector<HTMLElement>(".skills-list");
       if (!section || !list) return;
+
+      const readToken = (name: string) =>
+        getComputedStyle(document.documentElement)
+          .getPropertyValue(name)
+          .trim();
+      const accent = readToken("--accent-ink");
+      const ink = readToken("--dark-ink");
 
       const rows = gsap.utils.toArray<HTMLElement>("[data-skill-row]");
       const dividers = gsap.utils.toArray<HTMLElement>(".skill-divider");
@@ -96,7 +101,7 @@ export function Skills() {
           overwrite: "auto",
         });
         gsap.to(row.querySelector(".skill-name"), {
-          color: active ? ACCENT : INK,
+          color: active ? accent : ink,
           duration: 0.24,
           ease: "power2.out",
           overwrite: "auto",
@@ -286,15 +291,15 @@ export function Skills() {
           duration={0.55}
           y={18}
         >
-          <p className="eyebrow !text-[#777]">04 / Capabilities</p>
+          <p className="eyebrow">04 / Capabilities</p>
           <h2 className="display section-title mt-7">
             The
             <br />
             right
             <br />
-            <span className="text-[#FA5D29]">tools.</span>
+            <span className="text-accent-ink">tools.</span>
           </h2>
-          <p className="mt-7 max-w-sm text-sm leading-relaxed text-black/60 md:mt-8">
+          <p className="mt-7 max-w-sm text-sm leading-relaxed text-ink/60 md:mt-8">
             Technology is a means, not a headline. I choose a focused set of
             tools to make thoughtful digital work.
           </p>
@@ -304,7 +309,7 @@ export function Skills() {
             <button
               key={skill.id}
               type="button"
-              className="skill-row group relative grid min-h-20 w-full grid-cols-[2.75rem_minmax(0,1fr)_1.25rem] items-start gap-3 border-0 bg-transparent py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FA5D29] md:min-h-24 md:grid-cols-[4rem_minmax(0,1fr)_1.5rem] md:gap-5 md:py-6"
+              className="skill-row group relative grid min-h-20 w-full grid-cols-[2.75rem_minmax(0,1fr)_1.25rem] items-start gap-3 border-0 bg-transparent py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink md:min-h-24 md:grid-cols-[4rem_minmax(0,1fr)_1.5rem] md:gap-5 md:py-6"
               data-skill-row
               data-skill-id={skill.id}
               data-active={activeId === skill.id}
@@ -312,29 +317,29 @@ export function Skills() {
               aria-controls={`skill-summary-${skill.id}`}
             >
               <span
-                className="skill-divider absolute inset-x-0 top-0 border-t border-black/25"
+                className="skill-divider absolute inset-x-0 top-0 border-t border-ink/25"
                 aria-hidden="true"
               />
-              <span className="skill-number eyebrow pt-1 !text-[#777]">
+              <span className="skill-number eyebrow pt-1">
                 {skill.number}
               </span>
               <span className="min-w-0">
-                <span className="skill-name display block text-2xl leading-tight text-[#222] md:text-3xl lg:text-4xl">
+                <span className="skill-name display block text-2xl leading-tight text-dark-ink md:text-3xl lg:text-4xl">
                   {skill.group}
                 </span>
-                <span className="skill-items mt-2 block text-sm leading-relaxed text-black/60 md:text-base">
+                <span className="skill-items mt-2 block text-sm leading-relaxed text-ink/60 md:text-base">
                   {skill.items}
                 </span>
                 <span
                   id={`skill-summary-${skill.id}`}
-                  className="skill-summary mt-2 block max-w-xl text-sm leading-relaxed text-black/55"
+                  className="skill-summary mt-2 block max-w-xl text-sm leading-relaxed text-ink/55"
                   aria-hidden={activeId !== skill.id}
                 >
                   {skill.summary}
                 </span>
               </span>
               <span
-                className="skill-indicator mt-1 font-mono text-lg leading-none text-[#777]"
+                className="skill-indicator mt-1 font-mono text-lg leading-none text-muted"
                 aria-hidden="true"
               >
                 {activeId === skill.id ? "−" : "+"}
@@ -342,7 +347,7 @@ export function Skills() {
             </button>
           ))}
           <span
-            className="skill-divider block border-t border-black/25"
+            className="skill-divider block border-t border-ink/25"
             aria-hidden="true"
           />
         </div>

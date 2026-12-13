@@ -100,7 +100,7 @@ export function Work() {
           <h2 className="display section-title mt-6">
             A few things
             <br />
-            made <span className="text-[#FA5D29]">real.</span>
+            made <span className="text-accent">real.</span>
           </h2>
         </Reveal>
         <p className="max-w-xs text-sm leading-relaxed text-white/55">
@@ -157,7 +157,7 @@ export function Work() {
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="project-link mt-6 inline-flex min-h-11 items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-[#FA5D29]"
+                className="project-link mt-6 inline-flex min-h-11 items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-accent"
               >
                 Explore project <ArrowUpRight size={14} />
               </a>
