@@ -51,16 +51,43 @@ export const projects = [
 
 export const skills = [
   {
-    group: "Build",
-    items: "Next.js · React · TypeScript · Node.js · REST APIs",
+    id: "develop",
+    number: "01",
+    group: "Develop",
+    items: "React · Next.js App Router · TypeScript · Tailwind CSS",
+    summary:
+      "Responsive interfaces, composed for real products and real screens.",
   },
   {
-    group: "Shape",
-    items: "UI systems · Tailwind CSS · shadcn/ui · Responsive design",
+    id: "engineer",
+    number: "02",
+    group: "Engineer",
+    items: "Node.js · Express.js · Supabase Postgres · REST APIs · RLS",
+    summary:
+      "Practical application logic and data layers with access rules in mind.",
   },
-  { group: "Move", items: "GSAP · ScrollTrigger · Remotion · FFmpeg" },
   {
-    group: "Operate",
-    items: "Supabase · Postgres · RLS · Git · Async delivery",
+    id: "animate",
+    number: "03",
+    group: "Animate",
+    items: "GSAP · ScrollTrigger · Lenis · Remotion",
+    summary:
+      "Motion for interfaces and code-driven video, shaped around the story.",
+  },
+  {
+    id: "explore",
+    number: "04",
+    group: "Explore",
+    items: "Voicebox TTS · FFmpeg · 16:9 / 9:16 pipelines",
+    summary:
+      "Experimenting with automated story formats, narration, and delivery.",
+  },
+  {
+    id: "design",
+    number: "05",
+    group: "Design",
+    items: "Responsive UI systems · shadcn/ui · Visual storyboarding",
+    summary:
+      "Clear hierarchy and visual structure, from screen layouts to storyboards.",
   },
 ];

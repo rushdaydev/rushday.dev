@@ -159,6 +159,38 @@ a {
   }
 }
 @media (max-width: 767px) {
+  .skills-list {
+    border-top: 1px solid rgba(34, 34, 34, 0.25);
+  }
+  .skill-row {
+    cursor: pointer;
+    border-bottom: 1px solid rgba(34, 34, 34, 0.25) !important;
+    transition: background-color 0.25s ease;
+  }
+  .skill-row[data-active="true"] {
+    background: rgba(250, 93, 41, 0.055);
+  }
+  .skill-items {
+    font-size: 0.8rem;
+  }
+  .skill-summary {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  .skill-row[data-active="true"] .skill-summary {
+    max-height: 5rem;
+  }
+  .skill-row[data-active="true"] .skill-name {
+    color: var(--accent);
+  }
+  .skill-row[data-active="true"] .skill-indicator {
+    color: var(--accent);
+  }
+  .skill-divider {
+    display: none;
+  }
   .hero-title {
     font-size: clamp(3rem, 13vw, 6rem);
   }
