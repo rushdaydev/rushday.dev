@@ -1,0 +1,37 @@
+"use client";
+
+import { useRef } from "react";
+import { ArrowDown, ArrowUpRight, Circle } from "lucide-react";
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
+import { profile } from "@/lib/content";
+
+gsap.registerPlugin(useGSAP);
+
+export function Hero() {
+  const root = useRef<HTMLElement>(null);
+  useGSAP(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    tl.fromTo(".hero-line > span", { yPercent: 115 }, { yPercent: 0, duration: 1.15, stagger: .12 })
+      .fromTo(".hero-meta", { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, stagger: .12 }, "-=.55");
+  }, { scope: root });
+
+  return <section id="top" ref={root} className="page-gutter section-dark relative flex min-h-[100svh] flex-col justify-end pb-8 pt-28 md:pb-12">
+    <div className="absolute right-[8%] top-[22%] hidden h-24 w-24 rounded-full border border-white/10 md:block" aria-hidden="true"><span className="absolute inset-[35%] rounded-full bg-[#FA5D29]" /></div>
+    <div className="hero-meta mb-8 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[.16em] text-white/50 md:mb-12 md:text-xs">
+      <p className="flex items-center gap-2"><Circle size={8} fill="#FA5D29" stroke="#FA5D29" aria-hidden="true"/> Available for selected projects</p>
+      <p>{profile.location} <span className="mx-2 text-white/20">/</span> UTC+7</p>
+    </div>
+    <h1 className="display hero-title max-w-[14ch] uppercase">
+      <span className="word-mask hero-line"><span>Building</span></span>
+      <span className="word-mask hero-line"><span>digital</span></span>
+      <span className="word-mask hero-line text-[#FA5D29]"><span>experiences.</span></span>
+    </h1>
+    <div className="hero-meta mt-8 flex flex-col justify-between gap-8 border-t border-white/20 pt-5 md:mt-12 md:flex-row md:items-end">
+      <p className="max-w-xl text-base leading-relaxed text-white/70 md:text-xl">Creative developer exploring the intersection of design, technology, and interaction.</p>
+      <a href="#about" className="group inline-flex min-h-12 items-center gap-3 self-start font-mono text-[11px] uppercase tracking-widest text-white transition-colors hover:text-[#FA5D29]">SCROLL TO EXPLORE <span className="grid size-10 place-items-center rounded-full border border-white/30 transition-all group-hover:border-[#FA5D29] group-hover:bg-[#FA5D29] group-hover:text-black"><ArrowDown size={16}/></span><span className="sr-only">Scroll to about section</span></a>
+    </div>
+    <a href="#work" aria-label="Explore selected work" className="absolute bottom-10 right-[8%] hidden text-white/30 transition-colors hover:text-[#FA5D29] md:block"><ArrowUpRight size={28}/></a>
+  </section>;
+}
