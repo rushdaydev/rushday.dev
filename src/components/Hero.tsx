@@ -10,15 +10,28 @@ gsap.registerPlugin(useGSAP);
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
-  useGSAP(() => {
+  useGSAP((_, contextSafe = (fn) => fn) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-    tl.fromTo(".hero-line > span", { yPercent: 115 }, { yPercent: 0, duration: 1.15, stagger: .12 })
-      .fromTo(".hero-meta", { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, stagger: .12 }, "-=.55");
+    tl.fromTo(".hero-line > span", { yPercent: 115, clipPath: "inset(0 0 100% 0)" }, { yPercent: 0, clipPath: "inset(0 0 0% 0)", duration: 1.05, stagger: .1 })
+      .fromTo(".hero-meta", { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .65, stagger: .1 }, "-=.45");
+
+    const ornament = root.current?.querySelector<HTMLElement>(".hero-ornament");
+    if (!ornament || !pointer.matches) return;
+    const moveX = gsap.quickTo(ornament, "x", { duration: .7, ease: "power2.out" });
+    const moveY = gsap.quickTo(ornament, "y", { duration: .7, ease: "power2.out" });
+    const move = contextSafe((event: PointerEvent) => {
+      const rect = root.current!.getBoundingClientRect();
+      moveX((event.clientX - rect.left - rect.width / 2) * .035);
+      moveY((event.clientY - rect.top - rect.height / 2) * .035);
+    });
+    root.current?.addEventListener("pointermove", move, { passive: true });
+    return () => root.current?.removeEventListener("pointermove", move);
   }, { scope: root });
 
   return <section id="top" ref={root} className="page-gutter section-dark relative flex min-h-[100svh] flex-col justify-end pb-8 pt-28 md:pb-12">
-    <div className="absolute right-[8%] top-[22%] hidden h-24 w-24 rounded-full border border-white/10 md:block" aria-hidden="true"><span className="absolute inset-[35%] rounded-full bg-[#FA5D29]" /></div>
+    <div className="hero-ornament absolute right-[8%] top-[22%] hidden h-24 w-24 rounded-full border border-white/10 md:block" aria-hidden="true"><span className="absolute inset-[35%] rounded-full bg-[#FA5D29]" /></div>
     <div className="hero-meta mb-8 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[.16em] text-white/50 md:mb-12 md:text-xs">
       <p className="flex items-center gap-2"><Circle size={8} fill="#FA5D29" stroke="#FA5D29" aria-hidden="true"/> Available for selected projects</p>
       <p>{profile.location} <span className="mx-2 text-white/20">/</span> UTC+7</p>

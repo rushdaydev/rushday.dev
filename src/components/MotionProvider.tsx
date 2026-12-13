@@ -28,6 +28,9 @@ function ScrollSync() {
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  useEffect(() => { ScrollTrigger.refresh(); }, [pathname]);
+  useEffect(() => {
+    ScrollTrigger.refresh();
+    history.scrollRestoration = "auto";
+  }, [pathname]);
   return <ReactLenis root options={{ autoRaf: false, smoothWheel: true }}><ScrollSync />{children}</ReactLenis>;
 }
