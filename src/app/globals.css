@@ -178,9 +178,15 @@ a {
     overflow: hidden;
     opacity: 0;
     transform: translateY(5px);
+    transition:
+      max-height 0.3s ease,
+      opacity 0.25s ease,
+      transform 0.25s ease;
   }
   .skill-row[data-active="true"] .skill-summary {
-    max-height: 5rem;
+    max-height: 6rem;
+    opacity: 1;
+    transform: translateY(0);
   }
   .skill-row[data-active="true"] .skill-name {
     color: var(--accent);
@@ -422,6 +428,12 @@ a {
 .skill-row:hover,
 .skill-row:focus-visible {
   background: rgba(250, 93, 41, 0.055);
+}
+.skill-row[data-active="true"] {
+  background: rgba(250, 93, 41, 0.055);
+}
+.skill-row[data-active="true"] .skill-name {
+  color: var(--accent);
 }
 .skill-row:focus-visible {
   outline-color: var(--accent);

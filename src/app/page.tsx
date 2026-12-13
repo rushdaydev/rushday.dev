@@ -3,7 +3,8 @@ import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { Work } from "@/components/Work";
 import { Playground } from "@/components/Playground";
-import { Capabilities, Contact } from "@/components/Closing";
+import { Contact } from "@/components/Closing";
+import { Skills } from "@/components/Skills";
 
 export default function Home() {
   return (
@@ -20,7 +21,7 @@ export default function Home() {
         <About />
         <Work />
         <Playground />
-        <Capabilities />
+        <Skills />
         <Contact />
       </main>
     </div>

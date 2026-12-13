@@ -32,6 +32,12 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     ScrollTrigger.refresh();
     history.scrollRestoration = "auto";
   }, [pathname]);
+
+  useEffect(() => {
+    const update = () => ScrollTrigger.update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   return (
     <ReactLenis root options={{ autoRaf: false, smoothWheel: true }}>
       <ScrollSync />
