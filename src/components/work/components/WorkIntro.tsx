@@ -31,7 +31,7 @@ export function WorkIntro() {
           >
             Selected work / 2024—2026
           </p>
-          <h1
+          <h2
             className="m-0 max-w-[9ch] font-display text-[clamp(3.8rem,8vw,8rem)] leading-[0.82] font-bold tracking-[-0.078em] text-balance max-[561px]:text-[clamp(3.4rem,15vw,5.1rem)]"
             id="work-heading"
           >
@@ -39,7 +39,7 @@ export function WorkIntro() {
             <LineMask tone="accent-ink" animationTarget="intro-heading-line">
               work.
             </LineMask>
-          </h1>
+          </h2>
         </div>
         <div className="intro-copy max-w-[43ch] pb-1 max-[821px]:max-w-[58ch]">
           <p

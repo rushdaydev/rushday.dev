@@ -2,7 +2,7 @@
 
 import { ReactLenis, useLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -21,6 +21,7 @@ function ScrollSync() {
     return () => {
       lenis.off("scroll", update);
       gsap.ticker.remove(tick);
+      gsap.ticker.lagSmoothing(500, 33);
     };
   }, [lenis]);
   return null;
@@ -28,16 +29,26 @@ function ScrollSync() {
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<
+    boolean | null
+  >(null);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
+
   useEffect(() => {
     ScrollTrigger.refresh();
     history.scrollRestoration = "auto";
   }, [pathname]);
 
-  useEffect(() => {
-    const update = () => ScrollTrigger.update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
+  if (prefersReducedMotion !== false) return <>{children}</>;
+
   return (
     <ReactLenis root options={{ autoRaf: false, smoothWheel: true }}>
       <ScrollSync />

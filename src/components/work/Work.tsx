@@ -3,7 +3,11 @@
 import "./work.css";
 
 import { useRef } from "react";
-import { projects } from "@/lib/content";
+import {
+  projects,
+  type FeaturedProject as FeaturedProjectData,
+  type SupportingProject,
+} from "@/lib/content";
 import { FeaturedProject } from "@/components/work/components/FeaturedProject";
 import { SupportingProjects } from "@/components/work/components/SupportingProjects";
 import { WorkIntro } from "@/components/work/components/WorkIntro";
@@ -11,8 +15,13 @@ import { useWorkAnimations } from "./hooks/useWorkAnimations";
 
 export function Work() {
   const root = useRef<HTMLElement>(null);
-  const featured = projects.find((project) => project.featured) ?? projects[0];
-  const indexProjects = projects.filter((project) => project !== featured);
+  const featured =
+    projects.find(
+      (project): project is FeaturedProjectData => project.featured,
+    ) ?? projects[0];
+  const indexProjects = projects.filter(
+    (project): project is SupportingProject => !project.featured,
+  );
 
   useWorkAnimations(root);
 

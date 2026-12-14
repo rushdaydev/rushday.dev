@@ -1,38 +1,27 @@
-import type { Project } from "@/lib/content";
+import type { SupportingProject } from "@/lib/content";
+import type { ReactNode } from "react";
 
 type ProjectRowProps = {
-  project: Project;
+  project: SupportingProject;
 };
 
-export function ProjectRow({ project }: ProjectRowProps) {
-  const isLedger = project.theme === "ledger";
-
-  return (
-    <article
-      className="project-row group !grid !grid-cols-[minmax(160px,220px)_minmax(250px,1fr)_minmax(185px,235px)_minmax(130px,170px)] !items-start !gap-[clamp(18px,2.3vw,34px)] !border-t-0 !border-b !border-ink/17 !py-[clamp(28px,3.7vw,48px)] max-[1101px]:!grid-cols-[minmax(145px,190px)_minmax(220px,1fr)_minmax(170px,210px)] max-[821px]:!grid-cols-[minmax(145px,190px)_minmax(0,1fr)] max-[821px]:!gap-y-[18px] max-[821px]:!gap-x-6 max-[561px]:!grid-cols-1 max-[561px]:!gap-4 max-[561px]:!py-[25px]"
-      aria-labelledby={`project-${project.number}-title`}
-      data-gsap="project-row"
-    >
-      <div
-        className={`project-art relative aspect-[4/3] w-full overflow-hidden transition-transform duration-[350ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:-translate-y-1 group-focus-within:-translate-y-1 max-[561px]:max-w-none max-[561px]:aspect-[16/8.5] ${isLedger ? "ledger-art flex flex-col justify-between bg-surface-light p-[13px] text-dark-ink" : "studio-art flex flex-col justify-between p-[13px] text-white"}`}
-        role="img"
-        aria-label={
-          isLedger
-            ? "Abstract ledger-inspired project artwork, not a screenshot of the accounting application."
-            : "Abstract typographic artwork for the earlier RUSYDI.DEV personal website, not a website screenshot."
-        }
-        data-gsap="project-art"
-      >
-        <div
-          className={`art-top flex justify-between gap-2 font-mono text-[8px] tracking-[0.08em] uppercase ${isLedger ? "text-dark-ink/65" : "text-white/60"}`}
-        >
-          <span>
-            {project.number} / {project.year}
-          </span>
-          <span>{isLedger ? "Ledger" : "Personal site"}</span>
-        </div>
-        {isLedger ? (
-          <div className="ledger-lines my-[14px] grid gap-[7px]" aria-hidden="true">
+function getArtwork(theme: SupportingProject["theme"]): {
+  className: string;
+  topLabelClassName: string;
+  bottomLabelClassName: string;
+  content: ReactNode;
+} {
+  switch (theme) {
+    case "ledger":
+      return {
+        className: "ledger-art bg-surface-light text-dark-ink",
+        topLabelClassName: "text-dark-ink/65",
+        bottomLabelClassName: "text-dark-ink/60",
+        content: (
+          <div
+            className="ledger-lines my-[14px] grid gap-[7px]"
+            aria-hidden="true"
+          >
             <div className="ledger-line grid grid-cols-[minmax(0,1fr)_auto] gap-2 border-b border-dark-ink/20 pb-[5px] font-mono text-[8px] tracking-[0.04em] uppercase">
               <span>01 / Entries</span>
               <span className="text-accent-ink">Open</span>
@@ -46,19 +35,58 @@ export function ProjectRow({ project }: ProjectRowProps) {
               <span className="text-accent-ink">List</span>
             </div>
           </div>
-        ) : (
+        ),
+      };
+    case "studio":
+      return {
+        className: "studio-art text-white",
+        topLabelClassName: "text-white/60",
+        bottomLabelClassName: "relative z-[1] text-white/58",
+        content: (
           <p
             className="studio-wordmark relative z-[1] m-0 font-display text-[clamp(2rem,3.4vw,3.1rem)] leading-[0.85] font-bold tracking-[-0.075em]"
             aria-hidden="true"
           >
             R<span className="text-accent">.</span>DEV
           </p>
-        )}
+        ),
+      };
+    default: {
+      const unreachableTheme: never = theme;
+      return unreachableTheme;
+    }
+  }
+}
+
+export function ProjectRow({ project }: ProjectRowProps) {
+  const artwork = getArtwork(project.theme);
+
+  return (
+    <article
+      className={`project-row group grid grid-cols-[minmax(160px,220px)_minmax(250px,1fr)_minmax(185px,235px)_minmax(130px,170px)] items-start gap-[clamp(18px,2.3vw,34px)] border-b border-ink/17 py-[clamp(28px,3.7vw,48px)] max-[1101px]:grid-cols-[minmax(145px,190px)_minmax(220px,1fr)_minmax(170px,210px)] max-[821px]:grid-cols-[minmax(145px,190px)_minmax(0,1fr)] max-[821px]:gap-y-[18px] max-[821px]:gap-x-6 max-[561px]:grid-cols-1 max-[561px]:gap-4 max-[561px]:py-[25px]`}
+      aria-labelledby={`project-${project.number}-title`}
+      data-gsap="project-row"
+    >
+      <div
+        className={`project-art relative flex w-full flex-col justify-between overflow-hidden p-[13px] aspect-[4/3] transition-transform duration-[350ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:-translate-y-1 group-focus-within:-translate-y-1 max-[561px]:max-w-none max-[561px]:aspect-[16/8.5] ${artwork.className}`}
+        role="img"
+        aria-label={project.labels.artworkDescription}
+        data-gsap="project-art"
+      >
         <div
-          className={`art-bottom flex justify-between gap-2 font-mono text-[8px] tracking-[0.08em] uppercase ${isLedger ? "text-dark-ink/60" : "text-white/58 relative z-[1]"}`}
+          className={`art-top flex justify-between gap-2 font-mono text-[8px] tracking-[0.08em] uppercase ${artwork.topLabelClassName}`}
+        >
+          <span>
+            {project.number} / {project.year}
+          </span>
+          <span>{project.labels.artworkTop}</span>
+        </div>
+        {artwork.content}
+        <div
+          className={`art-bottom flex justify-between gap-2 font-mono text-[8px] tracking-[0.08em] uppercase ${artwork.bottomLabelClassName}`}
         >
           <span>{project.title}</span>
-          <span>{isLedger ? "Web app" : "V1"}</span>
+          <span>{project.labels.artworkBottom}</span>
         </div>
       </div>
 
@@ -67,16 +95,15 @@ export function ProjectRow({ project }: ProjectRowProps) {
           className="project-meta mt-[2px] mb-[9px] font-mono text-[8px] leading-[1.5] tracking-[0.1em] text-muted uppercase"
           data-gsap="project-meta"
         >
-          {project.number} / {project.year} ·{" "}
-          {isLedger ? "Internal web application" : "Portfolio system"}
+          {project.number} / {project.year} · {project.labels.index}
         </p>
-        <h3
+        <h4
           className="mb-[9px] mt-0 font-display text-[clamp(1.9rem,2.7vw,2.8rem)] leading-[0.9] font-bold tracking-[-0.06em] max-[561px]:text-[2.25rem]"
           id={`project-${project.number}-title`}
           data-gsap="project-title"
         >
           {project.title}
-        </h3>
+        </h4>
         <p
           className="m-0 max-w-[57ch] text-[13px] leading-[1.65] text-muted-deep"
           data-gsap="project-description"
@@ -107,18 +134,21 @@ export function ProjectRow({ project }: ProjectRowProps) {
         </div>
       </div>
 
-      <div className="project-actions flex min-w-0 flex-col items-start gap-[9px] border-t border-ink/17 pt-[9px] max-[1101px]:col-span-2 max-[1101px]:col-start-2 max-[1101px]:flex-row max-[1101px]:items-center max-[1101px]:justify-between max-[1101px]:border-0 max-[1101px]:pt-0 max-[821px]:col-span-1 max-[821px]:col-start-1 max-[821px]:row-start-2 max-[821px]:flex-col max-[821px]:items-start max-[821px]:justify-start max-[821px]:border-t max-[821px]:pt-[9px] max-[561px]:col-start-1 max-[561px]:row-auto max-[561px]:flex-row max-[561px]:items-center max-[561px]:justify-between" data-gsap="project-actions">
+      <div
+        className="project-actions flex min-w-0 flex-col items-start gap-[9px] border-t border-ink/17 pt-[9px] max-[1101px]:col-span-2 max-[1101px]:col-start-2 max-[1101px]:flex-row max-[1101px]:items-center max-[1101px]:justify-between max-[1101px]:border-0 max-[1101px]:pt-0 max-[821px]:col-span-1 max-[821px]:col-start-1 max-[821px]:row-start-2 max-[821px]:flex-col max-[821px]:items-start max-[821px]:justify-start max-[821px]:border-t max-[821px]:pt-[9px] max-[561px]:col-start-1 max-[561px]:row-auto max-[561px]:flex-row max-[561px]:items-center max-[561px]:justify-between"
+        data-gsap="project-actions"
+      >
         <p className="project-meta m-0 font-mono text-[8px] leading-[1.5] tracking-[0.1em] text-muted uppercase">
-          {isLedger ? "Internal tool" : "Personal website"}
+          {project.labels.action}
         </p>
         <a
           className="text-link inline-flex min-h-10 items-center gap-2 border-b border-ink/17 py-[7px] font-mono text-[9px] tracking-[0.1em] text-dark-ink uppercase transition-colors duration-200 hover:border-accent-ink hover:text-accent-ink"
           href={project.href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Open GitHub profile for ${project.title} (opens in a new tab)`}
+          aria-label={`Open ${project.labels.link} for ${project.title} (opens in a new tab)`}
         >
-          GitHub profile{" "}
+          {project.labels.link}{" "}
           <span className="arrow" aria-hidden="true">
             ↗
           </span>

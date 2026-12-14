@@ -1,9 +1,9 @@
-import type { Project } from "@/lib/content";
+import type { SupportingProject } from "@/lib/content";
 import { LineMask } from "./LineMask";
 import { ProjectRow } from "./ProjectRow";
 
 type SupportingProjectsProps = {
-  projects: Project[];
+  projects: SupportingProject[];
 };
 
 export function SupportingProjects({ projects }: SupportingProjectsProps) {
@@ -24,7 +24,7 @@ export function SupportingProjects({ projects }: SupportingProjectsProps) {
           >
             Project index / Additional work
           </p>
-          <h2
+          <h3
             className="mt-[9px] mb-0 font-display text-[clamp(2.8rem,4.6vw,4.8rem)] leading-[0.85] font-bold tracking-[-0.07em] max-[561px]:text-[clamp(2.8rem,12vw,4rem)]"
             id="more-work-title"
           >
@@ -32,7 +32,7 @@ export function SupportingProjects({ projects }: SupportingProjectsProps) {
             <LineMask tone="accent-ink" animationTarget="more-heading-line">
               work.
             </LineMask>
-          </h2>
+          </h3>
         </div>
         <p
           className="more-intro mb-[3px] max-w-[43ch] text-[13px] leading-[1.65] text-muted-deep max-[561px]:text-[12px]"

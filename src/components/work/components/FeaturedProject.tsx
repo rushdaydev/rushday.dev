@@ -1,9 +1,9 @@
-import type { Project } from "@/lib/content";
+import type { FeaturedProject as FeaturedProjectData } from "@/lib/content";
 import { LineMask } from "./LineMask";
 import { FeaturedVisual } from "./FeaturedVisual";
 
 type FeaturedProjectProps = {
-  project: Project;
+  project: FeaturedProjectData;
 };
 
 export function FeaturedProject({ project }: FeaturedProjectProps) {
@@ -20,21 +20,21 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
           Selected work / Featured project
         </p>
         <p className="micro m-0 font-mono text-[9px] tracking-[0.12em] leading-[1.5] text-white/62 uppercase">
-          Creative tooling · 2025
+          {project.featuredLabel} · {project.year}
         </p>
       </div>
 
       <div className="feature-grid grid grid-cols-[minmax(0,1.42fr)_minmax(300px,0.88fr)] items-center gap-[clamp(28px,4.5vw,72px)] max-[1101px]:grid-cols-[minmax(0,1.25fr)_minmax(270px,0.85fr)] max-[1101px]:gap-[34px] max-[821px]:grid-cols-1 max-[821px]:gap-7">
-        <FeaturedVisual />
+        <FeaturedVisual project={project} />
 
         <div className="feature-copy min-w-0 py-2 max-[821px]:max-w-[660px]">
           <p
             className="micro m-0 font-mono text-[9px] tracking-[0.12em] leading-[1.5] text-white/62 uppercase"
             data-gsap="feature-micro"
           >
-            Creative automation / 2025
+            {project.category} / {project.year}
           </p>
-          <h2
+          <h3
             className="my-[13px] mb-5 font-display text-[clamp(3.1rem,5.2vw,5.6rem)] leading-[0.82] font-bold tracking-[-0.075em] text-balance max-[821px]:text-[clamp(3.5rem,9vw,5.5rem)] max-[561px]:text-[clamp(3.3rem,14vw,4.6rem)]"
             id="featured-title"
           >
@@ -46,7 +46,7 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
                 {project.subheading}
               </LineMask>
             ) : null}
-          </h2>
+          </h3>
           <p
             className="feature-description m-0 max-w-[43ch] text-[14px] leading-[1.7] text-white/76 max-[821px]:max-w-[58ch]"
             data-gsap="feature-description"
@@ -93,10 +93,10 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
             href={project.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`View Fiverr project ${project.title} (opens in a new tab)`}
+            aria-label={`View ${project.linkLabel} ${project.title} (opens in a new tab)`}
             data-gsap="feature-link"
           >
-            View Fiverr project{" "}
+            View {project.linkLabel}{" "}
             <span
               className="arrow transition-transform duration-200 group-hover:-translate-y-[3px] group-hover:translate-x-[3px]"
               aria-hidden="true"
