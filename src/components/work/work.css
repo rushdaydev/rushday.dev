@@ -1,0 +1,106 @@
+.work-section .line-mask {
+  display: block;
+  overflow: hidden;
+  margin-bottom: -0.08em;
+  padding-bottom: 0.08em;
+}
+
+.work-section .line-mask__inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.work-section .feature-visual {
+  background:
+    radial-gradient(
+      ellipse at 78% 24%,
+      color-mix(in srgb, var(--accent) 20%, transparent),
+      transparent 34%
+    ),
+    linear-gradient(
+      135deg,
+      var(--surface-art) 0%,
+      var(--surface) 62%,
+      var(--ink) 100%
+    );
+}
+
+.work-section .feature-visual::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--white) 6.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--white) 6.5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 42px 42px;
+  content: "";
+  mask-image: linear-gradient(135deg, #000 10%, transparent 92%);
+}
+
+.work-section .feature-visual::after {
+  position: absolute;
+  z-index: -1;
+  top: 13%;
+  right: 8%;
+  width: 36%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  border-radius: 50%;
+  content: "";
+  box-shadow:
+    0 0 0 22px color-mix(in srgb, var(--accent) 3.5%, transparent),
+    0 0 0 52px color-mix(in srgb, var(--accent) 2.5%, transparent);
+}
+
+.work-section .studio-art {
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--white) 7.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--white) 7.5%, transparent) 1px,
+      transparent 1px
+    ),
+    var(--surface);
+  background-size: 22px 22px;
+}
+
+.work-section .studio-art::after {
+  position: absolute;
+  right: -8px;
+  bottom: -23px;
+  color: color-mix(in srgb, var(--white) 7.5%, transparent);
+  content: "R.DEV";
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.09em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.work-section .project-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.work-section .project-details summary::after {
+  color: var(--accent-ink);
+  content: "+";
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1;
+  transition: transform 180ms ease;
+}
+
+.work-section .project-details[open] summary::after {
+  transform: rotate(45deg);
+}

@@ -1,7 +1,7 @@
 import { SiteHeader } from "@/components/SiteHeader";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
-import { Work } from "@/components/Work";
+import { Work } from "@/components/work/Work";
 import { Playground } from "@/components/Playground";
 import { Contact } from "@/components/Closing";
 import { Skills } from "@/components/Skills";
