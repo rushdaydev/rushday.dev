@@ -20,7 +20,7 @@ export function SiteHeader() {
         aria-label="Rusydi home"
       >
         R<span className="text-accent">.</span>A
-        <span className="ml-2 text-xs text-white/40">/ CREATIVE DEVELOPER</span>
+        <span className="ml-2 text-xs text-white/60">/ CREATIVE DEVELOPER</span>
       </a>
       <nav
         className="hidden items-center gap-8 md:flex"

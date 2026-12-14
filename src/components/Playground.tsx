@@ -103,7 +103,7 @@ export function Playground() {
         <span className="playground-copy-mobile absolute bottom-5 left-5 max-w-xs font-mono text-[10px] leading-relaxed text-white/55 md:hidden">
           A small system in orbit.
         </span>
-        <span className="absolute right-5 top-5 font-mono text-[10px] text-white/40 md:right-8 md:top-8">
+        <span className="absolute right-5 top-5 font-mono text-[10px] text-white/50 md:right-8 md:top-8">
           INTERACTION / 001
         </span>
       </div>

@@ -52,12 +52,12 @@ export function SkillRow({ skill, active }: SkillRowProps) {
         <span className="skill-name display block text-2xl leading-tight text-dark-ink md:text-3xl lg:text-4xl">
           {skill.group}
         </span>
-        <span className="skill-items mt-2 block text-sm leading-relaxed text-ink/60 md:text-base">
+        <span className="skill-items mt-2 block text-sm leading-relaxed text-ink/65 md:text-base">
           {skill.items}
         </span>
         <span
           id={`skill-summary-${skill.id}`}
-          className="skill-summary mt-2 block max-w-xl text-sm leading-relaxed text-ink/55"
+          className="skill-summary mt-2 block max-w-xl text-sm leading-relaxed text-ink/65"
           aria-hidden={!active}
         >
           {skill.summary}

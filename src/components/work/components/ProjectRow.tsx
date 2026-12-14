@@ -119,19 +119,16 @@ export function ProjectRow({ project }: ProjectRowProps) {
         <p className="micro mb-3 mt-0 font-mono text-[9px] tracking-[0.12em] leading-[1.5] text-muted uppercase">
           Technology
         </p>
-        <div
-          className="project-tags mt-0 flex flex-wrap gap-[6px]"
-          aria-label="Technologies used"
-        >
+        <ul className="project-tags m-0 mt-0 flex list-none flex-wrap gap-[6px] p-0">
           {project.tags.map((tag) => (
-            <span
+            <li
               className="tag inline-flex min-h-[25px] items-center border border-ink/17 px-2 py-[5px] font-mono text-[8px] leading-[1.2] tracking-[0.08em] text-muted-deep uppercase"
               key={tag}
             >
               {tag}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
 
       <div

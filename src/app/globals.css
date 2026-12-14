@@ -94,7 +94,7 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: 4px;
 }
 .site-shell {
@@ -365,6 +365,9 @@ a {
 }
 .skill-row[data-active="true"] {
   background: var(--accent-soft);
+}
+.skill-number {
+  color: var(--muted-deep);
 }
 .skill-row[data-active="true"] .skill-name {
   color: var(--accent-ink);

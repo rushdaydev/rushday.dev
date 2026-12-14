@@ -93,7 +93,7 @@ export function Contact() {
           Back to top ↑
         </a>
       </div>
-      <footer className="flex flex-col justify-between gap-3 border-t border-white/10 py-5 font-mono text-[9px] uppercase tracking-widest text-white/35 sm:flex-row">
+      <footer className="flex flex-col justify-between gap-3 border-t border-white/10 py-5 font-mono text-[9px] uppercase tracking-widest text-white/50 sm:flex-row">
         <span>© 2026 Rusydi Ahmad Azwari</span>
         <span>Designed with intention / Built with care</span>
         <span>{profile.location}</span>

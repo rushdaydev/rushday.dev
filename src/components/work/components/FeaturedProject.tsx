@@ -53,20 +53,17 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
           >
             {project.description}
           </p>
-          <div
-            className="project-tags mt-[22px] flex flex-wrap gap-[7px]"
-            aria-label="Technologies used"
-          >
+          <ul className="project-tags m-0 mt-[22px] flex list-none flex-wrap gap-[7px] p-0">
             {project.tags.map((tag) => (
-              <span
+              <li
                 className="tag inline-flex min-h-[27px] items-center border border-line-dark px-2 py-[5px] font-mono text-[8px] leading-[1.2] tracking-[0.08em] text-white/78 uppercase"
                 key={tag}
                 data-gsap="feature-tag"
               >
                 {tag}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
           <dl
             className="feature-specs mt-[25px] grid max-w-[390px] grid-cols-2 gap-4 border-t border-line-dark pt-[15px] max-[561px]:max-w-full"
             data-gsap="feature-specs"
