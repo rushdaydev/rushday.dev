@@ -5,7 +5,7 @@ Status: the R2 bucket and custom domain are provisioned. The production asset ho
 ## Current Cloudflare state
 
 - Active bucket: `rushdaydev-assets` (APAC, Standard storage, default jurisdiction).
-- The project plan names `rushday-portfolio-assets`; the active bucket has a different name. The app uses the custom domain, so the bucket name is not part of public asset URLs.
+- Final bucket name: `rushdaydev-assets`. The app uses the custom domain, so the bucket name is not part of public asset URLs.
 - Custom domain: `assets.rushday.dev`, enabled with active ownership and SSL.
 - `media/avatar.a61dd48cdb14.jpg` is publicly reachable (HTTP 200) with `Content-Type: image/jpeg` and `Cache-Control: public, max-age=31536000, immutable`.
 - The existing object `fiverr-showreel-16x9.mp4` is in the bucket root, not under the proposed hash key. Its public URL responds with HTTP 200 and `Content-Type: video/mp4`; no `Cache-Control` header was observed.
