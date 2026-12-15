@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const links = [
@@ -12,6 +12,7 @@ const links = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   return (
     <header className="page-gutter fixed inset-x-0 top-0 z-50 flex h-[4.5rem] items-center justify-between border-b border-white/10 bg-ink/90 backdrop-blur-sm">
       <a
@@ -43,18 +44,27 @@ export function SiteHeader() {
         </a>
       </nav>
       <button
+        ref={menuButtonRef}
         type="button"
         className="grid size-11 place-items-center md:hidden"
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
+        aria-controls={open ? "mobile-navigation" : undefined}
         onClick={() => setOpen(!open)}
       >
         {open ? <X /> : <Menu />}
       </button>
       {open && (
         <nav
+          id="mobile-navigation"
           className="absolute inset-x-0 top-full border-b border-white/10 bg-ink px-5 py-4 md:hidden"
           aria-label="Mobile navigation"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              setOpen(false);
+              menuButtonRef.current?.focus();
+            }
+          }}
         >
           {links.map((link) => (
             <a

@@ -39,7 +39,7 @@ export function Skills() {
             tools to make thoughtful digital work.
           </p>
         </Reveal>
-        <div className="skills-list" aria-label="Skills and tools">
+        <div className="skills-list" role="group" aria-label="Skills and tools">
           {skills.map((skill) => (
             <SkillRow
               key={skill.id}
