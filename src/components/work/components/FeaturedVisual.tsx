@@ -1,4 +1,4 @@
-import type { FeaturedProject } from "@/lib/content";
+import type { FeaturedProject } from "@/lib/content.type";
 
 export function FeaturedVisual({ project }: { project: FeaturedProject }) {
   const flowStepClassName =

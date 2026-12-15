@@ -1,4 +1,4 @@
-import type { FeaturedProject as FeaturedProjectData } from "@/lib/content";
+import type { FeaturedProject as FeaturedProjectData } from "@/lib/content.type";
 import { LineMask } from "./LineMask";
 import { FeaturedVisual } from "./FeaturedVisual";
 
