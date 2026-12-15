@@ -1,4 +1,4 @@
-import type { SupportingProject } from "@/lib/content";
+import type { SupportingProject } from "@/lib/content.type";
 import { LineMask } from "./LineMask";
 import { ProjectRow } from "./ProjectRow";
 
@@ -38,8 +38,8 @@ export function SupportingProjects({ projects }: SupportingProjectsProps) {
           className="more-intro mb-[3px] max-w-[43ch] text-[13px] leading-[1.65] text-muted-deep max-[561px]:text-[12px]"
           data-gsap="more-intro"
         >
-          Additional projects across internal business tools and personal web
-          systems, each with a different focus and set of constraints.
+          More projects across web development and creative technology, each
+          with its own focus.
         </p>
       </div>
 

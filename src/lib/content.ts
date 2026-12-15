@@ -1,67 +1,13 @@
+import type { FeaturedProject, SupportingProject } from "./content.type";
+
 export const profile = {
   name: "Rusydi Ahmad Azwari",
   location: "Bogor, Indonesia",
   email: "rusdaii.html@gmail.com",
-  github: "https://github.com/rusdaii",
+  github: "https://github.com/rushdaydev",
   fiverr: "https://www.fiverr.com/s/lr3zPY2",
   intro: "I make digital things move, work, and feel like they belong.",
 };
-
-export type ProjectTheme = "film" | "ledger" | "studio";
-export type FeaturedProjectTheme = Extract<ProjectTheme, "film">;
-export type SupportingProjectTheme = Exclude<
-  ProjectTheme,
-  FeaturedProjectTheme
->;
-
-interface ProjectBase {
-  number: string;
-  title: string;
-  category: string;
-  year: string;
-  description: string;
-  tags: string[];
-  href: string;
-  image: string | null;
-  media: string | null;
-}
-
-export interface FeaturedProject extends ProjectBase {
-  featured: true;
-  theme: FeaturedProjectTheme;
-  featuredLabel: string;
-  linkLabel: string;
-  heading: string;
-  subheading: string;
-  duration: string;
-  specs: string;
-  note: string;
-  visual: {
-    description: string;
-    transition: string;
-    title: string;
-    titleAccent: string;
-    steps: [string, string, string];
-    category: string;
-    caption: string;
-  };
-}
-
-export interface SupportingProject extends ProjectBase {
-  featured: false;
-  theme: SupportingProjectTheme;
-  brief: string;
-  labels: {
-    index: string;
-    action: string;
-    artworkTop: string;
-    artworkBottom: string;
-    artworkDescription: string;
-    link: string;
-  };
-}
-
-export type Project = FeaturedProject | SupportingProject;
 
 export const projects: [FeaturedProject, ...SupportingProject[]] = [
   {
@@ -77,7 +23,7 @@ export const projects: [FeaturedProject, ...SupportingProject[]] = [
     media: "/media/fiverr-showreel-16x9.mp4",
     theme: "film",
     featured: true,
-    featuredLabel: "Creative tooling",
+    featuredLabel: "Code-driven video",
     linkLabel: "Fiverr project",
     heading: "Explainer",
     subheading: "Engine.",
@@ -97,11 +43,61 @@ export const projects: [FeaturedProject, ...SupportingProject[]] = [
   },
   {
     number: "02",
-    title: "Accounting UI",
+    title: "Rushday.dev",
+    category: "PERSONAL WEBSITE",
+    year: "2026",
+    description:
+      "My personal website, built with Next.js App Router and Supabase for publishing projects and handling inquiries.",
+    tags: ["Next.js", "TypeScript", "Supabase"],
+    href: profile.github,
+    image: "https://assets.rushday.dev/projects/rushday.dev.avif",
+    media: null,
+    theme: "ledger",
+    featured: false,
+    brief:
+      "My personal website, built with Next.js App Router and Supabase. The project preview shows the hero section of the site.",
+    labels: {
+      index: "Portfolio system",
+      action: "Personal website",
+      artworkTop: "Personal site",
+      artworkBottom: "Hero",
+      artworkDescription:
+        "Screenshot of the hero section of the RUSYDI.DEV personal website.",
+      link: "GitHub profile",
+    },
+  },
+  {
+    number: "03",
+    title: "Tengen Hekaru",
+    category: "ILLUSTRATION PORTFOLIO",
+    year: "2025",
+    description:
+      "A personal website for illustrator Tengen Hekaru to showcase illustration work. I built the site with Next.js, TypeScript, and Sanity CMS.",
+    tags: ["Next.js", "TypeScript", "Sanity CMS"],
+    href: "https://hekaru.vercel.app/",
+    image: "https://assets.rushday.dev/projects/tegen-hekaru.avif",
+    media: null,
+    theme: "ledger",
+    featured: false,
+    brief:
+      "A personal illustration portfolio built end to end with Next.js, TypeScript, and Sanity CMS. It gives Tengen Hekaru a website to showcase illustration work. The preview is an abstract visual representation, not a screenshot of the website.",
+    labels: {
+      index: "Personal website",
+      action: "Illustration portfolio",
+      artworkTop: "Illustration",
+      artworkBottom: "Portfolio",
+      artworkDescription:
+        "Abstract artwork for the Tengen Hekaru illustration portfolio, not a screenshot of the website.",
+      link: "Visit website",
+    },
+  },
+  {
+    number: "04",
+    title: "Internal Business App",
     category: "WEB APPLICATION",
     year: "2024",
     description:
-      "An internal accounting interface focused on ledger workflows, financial reporting, and REST API integration.",
+      "Frontend engineering for an internal business application that processes company data and calculates taxes. I integrated REST APIs and collaborated daily with the backend team. The application includes role-based access control (RBAC).",
     tags: ["React", "JavaScript", "REST API"],
     href: profile.github,
     image: null,
@@ -109,39 +105,14 @@ export const projects: [FeaturedProject, ...SupportingProject[]] = [
     theme: "ledger",
     featured: false,
     brief:
-      "The project focuses on ledger-oriented workflows and reporting. Public interface screenshots are not available, so the preview is presented as a visual abstraction rather than a screenshot of the internal application.",
+      "I worked on the frontend of an internal business application for processing company data and calculating taxes, integrating REST APIs and collaborating daily with the backend team. The application includes role-based access control (RBAC). The preview is an abstract visual representation, not a screenshot of the application.",
     labels: {
       index: "Internal web application",
       action: "Internal tool",
-      artworkTop: "Ledger",
+      artworkTop: "Business app",
       artworkBottom: "Web app",
       artworkDescription:
         "Abstract ledger-inspired project artwork, not a screenshot of the accounting application.",
-      link: "GitHub profile",
-    },
-  },
-  {
-    number: "03",
-    title: "RUSYDI.DEV / v1",
-    category: "PORTFOLIO SYSTEM",
-    year: "2026",
-    description:
-      "An earlier iteration of my personal website, with a Supabase CMS for publishing projects and handling asynchronous inquiries.",
-    tags: ["Next.js", "TypeScript", "Supabase"],
-    href: profile.github,
-    image: null,
-    media: null,
-    theme: "studio",
-    featured: false,
-    brief:
-      "A personal web presence with project publishing and asynchronous inquiry handling, supported by a Supabase CMS. The preview is a typographic project graphic rather than a screenshot of the website.",
-    labels: {
-      index: "Portfolio system",
-      action: "Personal website",
-      artworkTop: "Personal site",
-      artworkBottom: "V1",
-      artworkDescription:
-        "Abstract typographic artwork for the earlier RUSYDI.DEV personal website, not a website screenshot.",
       link: "GitHub profile",
     },
   },
@@ -154,7 +125,7 @@ export const skills = [
     group: "Develop",
     items: "React · Next.js App Router · TypeScript · Tailwind CSS",
     summary:
-      "Responsive interfaces, composed for real products and real screens.",
+      "Building responsive web interfaces and interactive experiences with modern frontend technologies.",
   },
   {
     id: "engineer",
@@ -162,7 +133,7 @@ export const skills = [
     group: "Engineer",
     items: "Node.js · Express.js · Supabase Postgres · REST APIs · RLS",
     summary:
-      "Practical application logic and data layers with access rules in mind.",
+      "Developing application logic, APIs, and data layers to support reliable digital products.",
   },
   {
     id: "animate",
@@ -170,7 +141,7 @@ export const skills = [
     group: "Animate",
     items: "GSAP · ScrollTrigger · Lenis · Remotion",
     summary:
-      "Motion for interfaces and code-driven video, shaped around the story.",
+      "Bringing interfaces and visuals to life through purposeful motion, animation, and code-driven video.",
   },
   {
     id: "explore",
@@ -178,7 +149,7 @@ export const skills = [
     group: "Explore",
     items: "Voicebox TTS · FFmpeg · 16:9 / 9:16 pipelines",
     summary:
-      "Experimenting with automated story formats, narration, and delivery.",
+      "Experimenting with creative automation, generated narration, and repeatable media production workflows.",
   },
   {
     id: "design",
@@ -186,6 +157,6 @@ export const skills = [
     group: "Design",
     items: "Responsive UI systems · shadcn/ui · Visual storyboarding",
     summary:
-      "Clear hierarchy and visual structure, from screen layouts to storyboards.",
+      "Shaping clear and consistent interfaces through layout, visual hierarchy, and practical design decisions.",
   },
 ];

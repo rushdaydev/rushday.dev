@@ -12,9 +12,9 @@ const interTight = Inter_Tight({
 });
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"] });
 
-const title = "Rusydi Ahmad Azwari — Creative Developer";
+const title = "Rusydi Ahmad Azwari — Web & Creative Developer";
 const description =
-  "Creative developer exploring the intersection of design, technology, and interaction.";
+  "Rusydi Ahmad Azwari’s portfolio of web applications, interfaces, and code-driven video projects.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Rusydi Ahmad Azwari — Creative Developer",
+        alt: "Rusydi Ahmad Azwari — Web & Creative Developer",
       },
     ],
   },

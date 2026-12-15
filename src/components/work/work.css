@@ -59,35 +59,6 @@
     0 0 0 52px color-mix(in srgb, var(--accent) 2.5%, transparent);
 }
 
-.work-section .studio-art {
-  background:
-    linear-gradient(
-      color-mix(in srgb, var(--white) 7.5%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--white) 7.5%, transparent) 1px,
-      transparent 1px
-    ),
-    var(--surface);
-  background-size: 22px 22px;
-}
-
-.work-section .studio-art::after {
-  position: absolute;
-  right: -8px;
-  bottom: -23px;
-  color: color-mix(in srgb, var(--white) 7.5%, transparent);
-  content: "R.DEV";
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 7vw, 5.5rem);
-  font-weight: 700;
-  letter-spacing: -0.09em;
-  line-height: 1;
-  pointer-events: none;
-}
-
 .work-section .project-details summary::-webkit-details-marker {
   display: none;
 }
