@@ -30,7 +30,7 @@ export default function OpenGraphImage() {
         }}
       >
         <span>RUSYDI AHMAD AZWARI</span>
-        <span>PORTFOLIO / CREATIVE DEVELOPER</span>
+        <span>PORTFOLIO / WEB &amp; CREATIVE DEVELOPER</span>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <div
@@ -42,7 +42,7 @@ export default function OpenGraphImage() {
             letterSpacing: "-0.06em",
           }}
         >
-          Building digital
+          Web applications
         </div>
         <div
           style={{
@@ -54,7 +54,7 @@ export default function OpenGraphImage() {
             color: "#fa5d29",
           }}
         >
-          experiences.
+          &amp; creative visuals.
         </div>
       </div>
       <div
@@ -70,7 +70,7 @@ export default function OpenGraphImage() {
         }}
       >
         <span>SELECTED WORK</span>
-        <span>DESIGN / TECHNOLOGY / INTERACTION</span>
+        <span>WEB DEVELOPMENT / CREATIVE CODE</span>
       </div>
     </div>,
     size,

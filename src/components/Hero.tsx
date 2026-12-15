@@ -67,7 +67,13 @@ export function Hero() {
       </div>
       <div className="hero-meta mb-8 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[.16em] text-white/50 md:mb-12 md:text-xs">
         <p className="flex items-center gap-2">
-          <Circle size={8} className="text-accent" fill="currentColor" stroke="currentColor" aria-hidden="true" />{" "}
+          <Circle
+            size={8}
+            className="text-accent"
+            fill="currentColor"
+            stroke="currentColor"
+            aria-hidden="true"
+          />{" "}
           Available for selected projects
         </p>
         <p>
@@ -87,8 +93,8 @@ export function Hero() {
       </h1>
       <div className="hero-meta mt-8 flex flex-col justify-between gap-8 border-t border-white/20 pt-5 md:mt-12 md:flex-row md:items-end">
         <p className="max-w-xl text-base leading-relaxed text-white/70 md:text-xl">
-          Creative developer exploring the intersection of design, technology,
-          and interaction.
+          I build web experiences and code-driven visuals through software
+          engineering, thoughtful interface work, and purposeful motion.
         </p>
         <a
           href="#about"

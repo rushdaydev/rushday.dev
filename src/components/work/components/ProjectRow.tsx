@@ -1,5 +1,6 @@
 import type { SupportingProject } from "@/lib/content";
 import type { ReactNode } from "react";
+import Image from "next/image";
 
 type ProjectRowProps = {
   project: SupportingProject;
@@ -37,20 +38,6 @@ function getArtwork(theme: SupportingProject["theme"]): {
           </div>
         ),
       };
-    case "studio":
-      return {
-        className: "studio-art text-white",
-        topLabelClassName: "text-white/60",
-        bottomLabelClassName: "relative z-[1] text-white/58",
-        content: (
-          <p
-            className="studio-wordmark relative z-[1] m-0 font-display text-[clamp(2rem,3.4vw,3.1rem)] leading-[0.85] font-bold tracking-[-0.075em]"
-            aria-hidden="true"
-          >
-            R<span className="text-accent">.</span>DEV
-          </p>
-        ),
-      };
     default: {
       const unreachableTheme: never = theme;
       return unreachableTheme;
@@ -68,7 +55,7 @@ export function ProjectRow({ project }: ProjectRowProps) {
       data-gsap="project-row"
     >
       <div
-        className={`project-art relative flex w-full flex-col justify-between overflow-hidden p-[13px] aspect-[4/3] transition-transform duration-[350ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:-translate-y-1 group-focus-within:-translate-y-1 max-[561px]:max-w-none max-[561px]:aspect-[16/8.5] ${artwork.className}`}
+        className={`project-art relative flex w-full flex-col justify-between overflow-hidden p-[13px] ${project.image ? "aspect-video bg-ink" : "aspect-[4/3]"} transition-transform duration-[350ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:-translate-y-1 group-focus-within:-translate-y-1 max-[561px]:max-w-none max-[561px]:aspect-[16/8.5] ${project.image ? "" : artwork.className}`}
         role="img"
         aria-label={project.labels.artworkDescription}
         data-gsap="project-art"
@@ -81,7 +68,18 @@ export function ProjectRow({ project }: ProjectRowProps) {
           </span>
           <span>{project.labels.artworkTop}</span>
         </div>
-        {artwork.content}
+        {project.image ? (
+          <Image
+            src={project.image}
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="(max-width: 561px) 100vw, 220px"
+            className="object-cover"
+          />
+        ) : (
+          artwork.content
+        )}
         <div
           className={`art-bottom flex justify-between gap-2 font-mono text-[8px] tracking-[0.08em] uppercase ${artwork.bottomLabelClassName}`}
         >

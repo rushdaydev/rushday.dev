@@ -35,8 +35,8 @@ export function Skills() {
             <span className="text-accent-ink">tools.</span>
           </h2>
           <p className="mt-7 max-w-sm text-sm leading-relaxed text-ink/60 md:mt-8">
-            Technology is a means, not a headline. I choose a focused set of
-            tools to make thoughtful digital work.
+            I choose tools to suit the work, from building web applications to
+            adding motion and developing visual ideas.
           </p>
         </Reveal>
         <div className="skills-list" role="group" aria-label="Skills and tools">

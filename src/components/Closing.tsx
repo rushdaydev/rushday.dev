@@ -53,6 +53,10 @@ export function Contact() {
           <br />
           it <span className="text-accent">matter.</span>
         </h2>
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
+          Have a website, application, or motion project in mind? Email me
+          about it, even if the idea is still taking shape.
+        </p>
       </Reveal>
       <div className="mt-10 flex flex-col justify-between gap-8 border-t border-white/20 py-6 md:mt-14 md:flex-row md:items-end">
         <div>
