@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/lib/content";
+import { assetUrl } from "@/lib/assets";
 import { Reveal } from "@/components/Reveal";
 
 export function About() {
@@ -20,7 +21,7 @@ export function About() {
           </Reveal>
           <Reveal className="about-portrait-wrap" delay={0.08} clip>
             <Image
-              src="/media/avatar.jpg"
+              src={assetUrl("media/avatar.a61dd48cdb14.jpg", "/media/avatar.jpg")}
               alt="Portrait of Rusydi Ahmad Azwari"
               fill
               sizes="(max-width: 767px) 72vw, 28vw"
