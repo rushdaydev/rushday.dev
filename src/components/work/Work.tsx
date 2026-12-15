@@ -4,10 +4,10 @@ import "./work.css";
 
 import { useRef } from "react";
 import {
-  projects,
   type FeaturedProject as FeaturedProjectData,
   type SupportingProject,
-} from "@/lib/content";
+} from "@/lib/content.type";
+import { projects } from "@/lib/content";
 import { FeaturedProject } from "@/components/work/components/FeaturedProject";
 import { SupportingProjects } from "@/components/work/components/SupportingProjects";
 import { WorkIntro } from "@/components/work/components/WorkIntro";

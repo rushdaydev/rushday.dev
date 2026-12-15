@@ -1,4 +1,4 @@
-import type { SupportingProject } from "@/lib/content";
+import type { SupportingProject } from "@/lib/content.type";
 import type { ReactNode } from "react";
 import Image from "next/image";
 
