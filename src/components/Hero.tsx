@@ -8,12 +8,58 @@ import { profile } from "@/lib/content";
 
 gsap.registerPlugin(useGSAP);
 
+const HERO_ROTATING_WORDS = [
+  "EXPERIENCE",
+  "WEBSITE",
+  "APPLICATION",
+  "VIDEOS",
+] as const;
+
 export function Hero() {
   const root = useRef<HTMLElement>(null);
+  const rotateBoxRef = useRef<HTMLSpanElement>(null);
+
   useGSAP(
     (_, contextSafe = (fn) => fn) => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const rotateBox = rotateBoxRef.current;
+      const rotateWords = gsap.utils.toArray<HTMLElement>(
+        ".hero-rotate-word",
+        root.current,
+      );
+
+      const measureBoxWidth = (wordEl: HTMLElement): number => {
+        if (!rotateBox) return Math.ceil(wordEl.getBoundingClientRect().width);
+        const styles = getComputedStyle(rotateBox);
+        const padX =
+          (parseFloat(styles.paddingLeft) || 0) +
+          (parseFloat(styles.paddingRight) || 0);
+        return Math.ceil(wordEl.getBoundingClientRect().width + padX);
+      };
+
+      if (rotateBox && rotateWords.length > 0) {
+        gsap.set(rotateBox, { width: measureBoxWidth(rotateWords[0]) });
+      }
+
+      if (rotateWords.length > 1) {
+        gsap.set(rotateWords.slice(1), { yPercent: -115, autoAlpha: 0 });
+        gsap.set(rotateWords[0], { yPercent: 0, autoAlpha: 1 });
+      }
+
+      let intervalId: ReturnType<typeof setInterval> | undefined;
+      let rotateTl: gsap.core.Timeline | undefined;
+      let currentIndex = 0;
+
+      const handleResize = () => {
+        if (!rotateBox || !rotateWords[currentIndex]) return;
+        gsap.set(rotateBox, {
+          width: measureBoxWidth(rotateWords[currentIndex]),
+        });
+      };
+
+      window.addEventListener("resize", handleResize, { passive: true });
+
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.fromTo(
         ".hero-line > span",
@@ -24,31 +70,83 @@ export function Hero() {
           duration: 1.05,
           stagger: 0.1,
         },
-      ).fromTo(
-        ".hero-meta",
-        { y: 14, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: 0.65, stagger: 0.1 },
-        "-=.45",
-      );
+      )
+        .fromTo(
+          ".hero-meta",
+          { y: 14, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.65, stagger: 0.1 },
+          "-=.45",
+        )
+        .add(() => {
+          if (!rotateBox || rotateWords.length < 2) return;
+          intervalId = setInterval(() => {
+            if (document.hidden) return;
+            const prevIndex = currentIndex;
+            const nextIndex = (currentIndex + 1) % rotateWords.length;
+            currentIndex = nextIndex;
+            rotateTl?.kill();
+            rotateTl = gsap
+              .timeline()
+              .to(rotateWords[prevIndex], {
+                yPercent: 115,
+                autoAlpha: 0,
+                duration: 0.55,
+                ease: "power3.inOut",
+              })
+              .fromTo(
+                rotateWords[nextIndex],
+                { yPercent: -115, autoAlpha: 0 },
+                {
+                  yPercent: 0,
+                  autoAlpha: 1,
+                  duration: 0.55,
+                  ease: "power3.inOut",
+                },
+                "<",
+              )
+              .to(
+                rotateBox,
+                {
+                  width: measureBoxWidth(rotateWords[nextIndex]),
+                  duration: 0.55,
+                  ease: "power3.inOut",
+                },
+                "<",
+              );
+          }, 2600);
+        });
 
       const ornament =
         root.current?.querySelector<HTMLElement>(".hero-ornament");
-      if (!ornament || !pointer.matches) return;
-      const moveX = gsap.quickTo(ornament, "x", {
-        duration: 0.7,
-        ease: "power2.out",
-      });
-      const moveY = gsap.quickTo(ornament, "y", {
-        duration: 0.7,
-        ease: "power2.out",
-      });
-      const move = contextSafe((event: PointerEvent) => {
-        const rect = root.current!.getBoundingClientRect();
-        moveX((event.clientX - rect.left - rect.width / 2) * 0.035);
-        moveY((event.clientY - rect.top - rect.height / 2) * 0.035);
-      });
-      root.current?.addEventListener("pointermove", move, { passive: true });
-      return () => root.current?.removeEventListener("pointermove", move);
+      let moveHandler: ((event: PointerEvent) => void) | undefined;
+
+      if (ornament && pointer.matches && root.current) {
+        const moveX = gsap.quickTo(ornament, "x", {
+          duration: 0.7,
+          ease: "power2.out",
+        });
+        const moveY = gsap.quickTo(ornament, "y", {
+          duration: 0.7,
+          ease: "power2.out",
+        });
+        moveHandler = contextSafe((event: PointerEvent) => {
+          const rect = root.current!.getBoundingClientRect();
+          moveX((event.clientX - rect.left - rect.width / 2) * 0.035);
+          moveY((event.clientY - rect.top - rect.height / 2) * 0.035);
+        });
+        root.current.addEventListener("pointermove", moveHandler, {
+          passive: true,
+        });
+      }
+
+      return () => {
+        window.removeEventListener("resize", handleResize);
+        if (intervalId) clearInterval(intervalId);
+        rotateTl?.kill();
+        if (moveHandler) {
+          root.current?.removeEventListener("pointermove", moveHandler);
+        }
+      };
     },
     { scope: root },
   );
@@ -87,8 +185,28 @@ export function Hero() {
         <span className="word-mask hero-line">
           <span>digital</span>
         </span>
-        <span className="word-mask hero-line text-accent">
-          <span>experiences.</span>
+        <span className="word-mask hero-line">
+          <span>
+            <span className="sr-only">experience</span>
+            <span
+              ref={rotateBoxRef}
+              aria-hidden="true"
+              className="relative inline-grid overflow-hidden bg-accent px-[0.12em] pt-[0.04em] pb-[0.08em] align-baseline text-ink"
+            >
+              {HERO_ROTATING_WORDS.map((word, index) => (
+                <span
+                  key={word}
+                  className={
+                    index === 0
+                      ? "hero-rotate-word col-start-1 row-start-1 block whitespace-nowrap"
+                      : "hero-rotate-word absolute top-[0.04em] left-[0.12em] block whitespace-nowrap opacity-0"
+                  }
+                >
+                  {word}
+                </span>
+              ))}
+            </span>
+          </span>
         </span>
       </h1>
       <div className="hero-meta mt-8 flex flex-col justify-between gap-8 border-t border-white/20 pt-5 md:mt-12 md:flex-row md:items-end">
