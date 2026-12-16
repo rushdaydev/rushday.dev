@@ -46,10 +46,10 @@ export function WorkIntro() {
             className="m-0 text-[14px] leading-[1.7] text-muted-deep max-[561px]:text-[13px]"
             data-gsap="intro-copy"
           >
-            A selection of web applications, interfaces, and creative tools.
-            The projects range from an illustration portfolio and internal
-            business software to a workflow for turning articles and scripts
-            into explainer videos.
+            A selection of web applications, interfaces, and creative tools. The
+            projects range from an illustration portfolio and internal business
+            software to a workflow for turning articles and scripts into
+            explainer videos.
           </p>
           <ul className="intro-facts m-0 mt-[21px] flex list-none flex-wrap gap-x-[17px] gap-y-[9px] border-t border-ink/17 p-0 pt-[13px] font-mono text-[9px] tracking-[0.08em] text-muted uppercase max-[561px]:gap-x-3 max-[561px]:gap-y-2 max-[561px]:text-[8px]">
             <li data-gsap="intro-fact">Web applications</li>

@@ -80,6 +80,11 @@ export function ProjectRow({ project }: ProjectRowProps) {
         ) : (
           artwork.content
         )}
+        {project.image && project.labels.artworkDisclaimer ? (
+          <span className="pointer-events-none absolute bottom-2 left-2 z-10 border border-white/15 bg-ink/80 px-2 py-0.5 font-mono text-[8px] tracking-[0.08em] text-white/85 uppercase backdrop-blur-sm">
+            {project.labels.artworkDisclaimer}
+          </span>
+        ) : null}
         <div
           className={`art-bottom flex justify-between gap-2 font-mono text-[8px] tracking-[0.08em] uppercase ${artwork.bottomLabelClassName}`}
         >

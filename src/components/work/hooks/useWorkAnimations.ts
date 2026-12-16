@@ -35,7 +35,8 @@ function animateIntro(root: HTMLElement) {
       "-=0.35",
     );
   }
-  if (copy) timeline.from(copy, { y: 16, autoAlpha: 0, duration: 0.65 }, "-=0.55");
+  if (copy)
+    timeline.from(copy, { y: 16, autoAlpha: 0, duration: 0.65 }, "-=0.55");
   if (facts.length) {
     timeline.from(
       facts,
@@ -168,7 +169,11 @@ function animateFeatured(root: HTMLElement, isDesktop: boolean) {
     );
   }
   if (note) {
-    timeline.from(note, { y: 8, autoAlpha: 0, duration: isDesktop ? 0.4 : 0.4 }, "-=0.25");
+    timeline.from(
+      note,
+      { y: 8, autoAlpha: 0, duration: isDesktop ? 0.4 : 0.4 },
+      "-=0.25",
+    );
   }
   if (bottom) {
     timeline.from(bottom, { y: 8, autoAlpha: 0, duration: 0.5 }, "-=0.3");
@@ -284,7 +289,11 @@ function animateProjectRows(root: HTMLElement, isDesktop: boolean) {
     if (actions) {
       timeline.from(
         actions,
-        { y: isDesktop ? 12 : 8, autoAlpha: 0, duration: isDesktop ? 0.5 : 0.4 },
+        {
+          y: isDesktop ? 12 : 8,
+          autoAlpha: 0,
+          duration: isDesktop ? 0.5 : 0.4,
+        },
         isDesktop ? "-=0.35" : "-=0.25",
       );
     }

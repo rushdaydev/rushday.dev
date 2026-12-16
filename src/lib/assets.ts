@@ -28,7 +28,9 @@ function normalizeLocalFallback(path: `/${string}`): string {
   }
 
   if (/[?#]/.test(path)) {
-    throw new Error("A local asset fallback cannot contain a query or fragment.");
+    throw new Error(
+      "A local asset fallback cannot contain a query or fragment.",
+    );
   }
 
   return `/${normalizePath(path, "A local asset fallback")}`;
@@ -38,7 +40,10 @@ function normalizeLocalFallback(path: `/${string}`): string {
  * Builds a public R2 asset URL, falling back to a local public path when the
  * asset base URL has not been configured yet.
  */
-export function assetUrl(objectKey: string, localFallback?: `/${string}`): string {
+export function assetUrl(
+  objectKey: string,
+  localFallback?: `/${string}`,
+): string {
   const normalizedObjectKey = normalizePath(objectKey, "An R2 object key");
   const configuredAssetBaseUrl = process.env.NEXT_PUBLIC_ASSET_BASE_URL?.trim();
   const normalizedAssetBaseUrl = configuredAssetBaseUrl?.replace(/\/+$/, "");

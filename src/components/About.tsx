@@ -41,7 +41,7 @@ export function About() {
         >
           <div>
             <p className="about-lead max-w-2xl text-xl leading-relaxed md:text-3xl md:leading-[1.35]">
-              I’m Rusydi, A developer who cares about how digital things work{" "}
+              I’m Rusydi, a developer who cares about how digital things work{" "}
               <em className="font-serif">and</em> how they make people feel.
             </p>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/60">
@@ -56,7 +56,7 @@ export function About() {
               problems under SLA deadlines during long afternoon-to-night
               shifts. That experience still shapes how I approach development:
               investigate the issue, understand the constraints, and build a
-              reliable solution..
+              reliable solution.
             </p>
           </div>
           <a

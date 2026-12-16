@@ -52,7 +52,10 @@ test("rejects dot segments and backslashes in object keys", () => {
   withAssetBaseUrl("https://assets.rushday.dev", () => {
     assert.throws(() => assetUrl("./media/file.jpg"), /path segments/);
     assert.throws(() => assetUrl("../private/file.jpg"), /path segments/);
-    assert.throws(() => assetUrl("media/../../other/file.jpg"), /path segments/);
+    assert.throws(
+      () => assetUrl("media/../../other/file.jpg"),
+      /path segments/,
+    );
     assert.throws(() => assetUrl("media\\private\\file.jpg"), /backslashes/);
   });
 });
@@ -89,6 +92,9 @@ test("rejects unsafe local fallbacks", () => {
 
 test("requires a base URL when no local fallback is provided", () => {
   withAssetBaseUrl(undefined, () => {
-    assert.throws(() => assetUrl("media/project-cover.jpg"), /NEXT_PUBLIC_ASSET_BASE_URL/);
+    assert.throws(
+      () => assetUrl("media/project-cover.jpg"),
+      /NEXT_PUBLIC_ASSET_BASE_URL/,
+    );
   });
 });
