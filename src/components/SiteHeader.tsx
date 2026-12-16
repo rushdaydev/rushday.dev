@@ -37,10 +37,10 @@ export function SiteHeader() {
           </a>
         ))}
         <a
-          href="mailto:rusdaii.html@gmail.com"
+          href="#contact"
           className="flex min-h-11 items-center gap-2 font-mono text-[11px] text-accent"
         >
-          LET’S TALK <ArrowUpRight size={14} />
+          SEND A BRIEF <ArrowUpRight size={14} />
         </a>
       </nav>
       <button

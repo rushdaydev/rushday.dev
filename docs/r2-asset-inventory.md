@@ -8,15 +8,18 @@ Status: the R2 bucket and custom domain are provisioned. The production asset ho
 - Final bucket name: `rushdaydev-assets`. The app uses the custom domain, so the bucket name is not part of public asset URLs.
 - Custom domain: `assets.rushday.dev`, enabled with active ownership and SSL.
 - `media/avatar.a61dd48cdb14.jpg` is publicly reachable (HTTP 200) with `Content-Type: image/jpeg` and `Cache-Control: public, max-age=31536000, immutable`.
-- The existing object `fiverr-showreel-16x9.mp4` is in the bucket root, not under the proposed hash key. Its public URL responds with HTTP 200 and `Content-Type: video/mp4`; no `Cache-Control` header was observed.
+- `projects/explainer-engine-showreel.avif` is publicly reachable (HTTP 200) with `Content-Type: image/avif` (26,043 bytes).
+- `projects/explainer-engine-showreel.mp4` is publicly reachable (HTTP 200) with `Content-Type: video/mp4` and `Cache-Control: public, max-age=31536000, immutable` (the legacy unversioned `fiverr-showreel-16x9.mp4` remains at the bucket root).
+- `projects/internal-business-app.avif` is publicly reachable (HTTP 200) with `Content-Type: image/avif` (14,246 bytes).
 
 Object keys below include the first 12 characters of each source file SHA-256 to avoid overwriting published objects. Keep the source files in `public/` as backups.
 
-| Local path | Proposed R2 key | MIME type | Size | Dimensions | References / rendering | Migration status |
-| --- | --- | --- | ---: | ---: | --- | --- |
-| `public/media/avatar.jpg` | `media/avatar.a61dd48cdb14.jpg` | `image/jpeg` | 796,906 bytes | 1024 × 1024 | `src/components/About.tsx`, `next/image` (`fill`, responsive `sizes`) | Uploaded and public URL verified; local fallback retained |
-| `public/media/fiverr-showreel-poster.png` | `media/fiverr-showreel-poster.5be5e5cfbe4d.png` | `image/png` | 1,252,609 bytes | 1280 × 769 | `src/lib/content.ts` data field only; not currently rendered | Not uploaded; local source retained |
-| `public/media/fiverr-showreel-16x9.mp4` | `media/fiverr-showreel-16x9.674e7153ed88.mp4` | `video/mp4` | 10,351,038 bytes | Not inspected | `src/lib/content.ts` data field only; not currently rendered | An unversioned copy exists at the bucket root; proposed versioned key not uploaded; local source retained |
+| Local path                                  | Proposed R2 key                           | MIME type    |             Size |  Dimensions | References / rendering                                                                     | Migration status                                          |
+| ------------------------------------------- | ----------------------------------------- | ------------ | ---------------: | ----------: | ------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| `public/media/avatar.jpg`                   | `media/avatar.a61dd48cdb14.jpg`           | `image/jpeg` |    796,906 bytes | 1024 × 1024 | `src/components/About.tsx`, `next/image` (`fill`, responsive `sizes`)                      | Uploaded and public URL verified; local fallback retained |
+| `public/media/explainer-engine-poster.avif` | `projects/explainer-engine-showreel.avif` | `image/avif` |     26,043 bytes |  1280 × 769 | `src/components/work/components/FeaturedVisual.tsx`, static `next/image` thumbnail         | Uploaded and public URL verified; local fallback retained |
+| `public/media/fiverr-showreel-16x9.mp4`     | `projects/explainer-engine-showreel.mp4`  | `video/mp4`  | 10,351,038 bytes | 1920 × 1080 | `src/components/work/components/FeaturedVisual.tsx`, click-to-play `<video>` player        | Uploaded and public URL verified; local fallback retained |
+| `public/media/internal-business-app.avif`   | `projects/internal-business-app.avif`     | `image/avif` |     14,246 bytes |  1280 × 720 | `src/components/work/components/ProjectRow.tsx`, `next/image` with illustration disclaimer | Uploaded and public URL verified; local fallback retained |
 
 ## Keep in the repository
 

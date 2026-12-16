@@ -48,6 +48,7 @@ export interface SupportingProject extends ProjectBase {
     artworkTop: string;
     artworkBottom: string;
     artworkDescription: string;
+    artworkDisclaimer?: string;
     link: string;
   };
 }

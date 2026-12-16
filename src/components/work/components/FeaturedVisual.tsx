@@ -1,67 +1,103 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { Play, X } from "lucide-react";
+import { assetUrl } from "@/lib/assets";
 import type { FeaturedProject } from "@/lib/content.type";
 
 export function FeaturedVisual({ project }: { project: FeaturedProject }) {
-  const flowStepClassName =
-    "flow-step grid grid-cols-[26px_minmax(0,1fr)] items-center gap-[9px] min-h-[47px] border border-white/20 bg-ink/48 px-[10px] py-2 backdrop-blur-[5px] transition-[border-color,transform,background] duration-[240ms] [&:nth-child(2)]:translate-x-[10px] [&:nth-child(3)]:translate-x-[20px] [&:nth-child(3)]:border-accent/55 group-hover:[&:nth-child(1)]:translate-x-[4px] group-hover:[&:nth-child(2)]:translate-x-[14px] group-hover:[&:nth-child(3)]:translate-x-[24px] max-[561px]:min-h-[39px]";
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const posterSrc = assetUrl(
+    "projects/explainer-engine-showreel.avif",
+    "/media/explainer-engine-poster.avif",
+  );
+  const videoSrc = assetUrl(
+    "projects/explainer-engine-showreel.mp4",
+    "/media/fiverr-showreel-16x9.mp4",
+  );
 
   return (
     <div
-      className="feature-visual group relative min-w-0 aspect-[16/10] overflow-hidden p-[clamp(18px,2.5vw,30px)] text-white isolate max-[821px]:aspect-[16/9] max-[561px]:aspect-square max-[561px]:p-4"
-      role="img"
+      className="feature-visual group relative min-w-0 aspect-[16/10] overflow-hidden bg-black text-white isolate max-[821px]:aspect-[16/9] max-[561px]:aspect-[16/10]"
+      role="region"
       aria-label={project.visual.description}
       data-gsap="feature-visual"
     >
-      <div
-        className="visual-head flex items-center justify-between gap-3"
-        data-gsap="visual-labels"
-      >
-        <span className="visual-label font-mono text-[8px] tracking-[0.13em] text-white/63 uppercase">
-          Project visual / 01
-        </span>
-        <span className="visual-label font-mono text-[8px] tracking-[0.13em] text-white/63 uppercase">
-          {project.visual.transition}
-        </span>
-      </div>
-      <div
-        className="visual-core grid grid-cols-[minmax(0,1fr)_minmax(118px,0.62fr)] items-center gap-4 min-h-[70%] py-6 pb-[30px] max-[561px]:grid-cols-1 max-[561px]:gap-[22px] max-[561px]:min-h-[76%] max-[561px]:py-[25px] max-[561px]:pb-[23px]"
-        aria-hidden="true"
-      >
-        <p
-          className="visual-title m-0 font-display text-[clamp(2.3rem,5.4vw,5.5rem)] leading-[0.82] font-bold tracking-[-0.075em]"
-          data-gsap="visual-title"
-        >
-          {project.visual.title}
-          <span className="block text-accent">
-            {project.visual.titleAccent}
-          </span>
-        </p>
-        <div
-          className="flow-stack ml-auto grid w-[78%] content-center gap-[7px] max-[561px]:w-[78%]"
-          data-gsap="flow-stack"
-        >
-          {project.visual.steps.map((step, index) => (
-            <div className={flowStepClassName} data-gsap="flow-step" key={step}>
-              <b className="font-mono text-[9px] font-medium text-accent">
-                {String(index + 1).padStart(2, "0")}
-              </b>
-              <span className="text-[10px] font-medium tracking-[0.04em] uppercase">
-                {step}
+      {isPlaying ? (
+        <div className="relative h-full w-full bg-black">
+          <video
+            controls
+            autoPlay
+            playsInline
+            poster={posterSrc}
+            className="h-full w-full object-contain"
+          >
+            <source src={videoSrc} type="video/mp4" />
+            Your browser does not support HTML5 video playback.
+          </video>
+          <button
+            type="button"
+            onClick={() => setIsPlaying(false)}
+            aria-label="Close showreel player"
+            className="absolute top-3 right-3 z-10 inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-1.5 border border-white/25 bg-ink/85 px-3 font-mono text-[10px] tracking-[0.1em] text-white uppercase backdrop-blur-sm transition-colors hover:border-accent hover:text-accent"
+          >
+            <X size={14} aria-hidden="true" />
+            <span>Close</span>
+          </button>
+        </div>
+      ) : (
+        <>
+          <Image
+            src={posterSrc}
+            alt={project.visual.description}
+            fill
+            sizes="(max-width: 821px) 100vw, 58vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/45"
+          />
+          <div className="relative z-10 flex h-full flex-col justify-between p-[clamp(16px,2.4vw,28px)]">
+            <div
+              className="visual-head flex items-center justify-between gap-3"
+              data-gsap="visual-labels"
+            >
+              <span className="border border-white/20 bg-ink/75 px-2.5 py-1 font-mono text-[8px] tracking-[0.13em] text-white/85 uppercase backdrop-blur-sm">
+                Project visual / 01
+              </span>
+              <span className="border border-white/20 bg-ink/75 px-2.5 py-1 font-mono text-[8px] tracking-[0.13em] text-white/85 uppercase backdrop-blur-sm">
+                {project.visual.transition}
               </span>
             </div>
-          ))}
-        </div>
-      </div>
-      <div
-        className="visual-foot flex items-center justify-between gap-3 border-t border-white/20 pt-3"
-        data-gsap="visual-labels"
-      >
-        <span className="visual-label font-mono text-[8px] tracking-[0.13em] text-white/63 uppercase">
-          {project.visual.category}
-        </span>
-        <span className="visual-label font-mono text-[8px] tracking-[0.13em] text-accent uppercase">
-          {project.visual.caption}
-        </span>
-      </div>
+
+            <div className="flex items-center justify-center">
+              <button
+                type="button"
+                onClick={() => setIsPlaying(true)}
+                className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 bg-accent px-5 font-mono text-[11px] font-semibold tracking-[0.1em] text-ink uppercase shadow-lg transition-colors hover:bg-accent-hover"
+              >
+                <Play size={14} fill="currentColor" aria-hidden="true" />
+                <span>Play Showreel</span>
+              </button>
+            </div>
+
+            <div
+              className="visual-foot flex items-center justify-between gap-3 border-t border-white/20 pt-3"
+              data-gsap="visual-labels"
+            >
+              <span className="font-mono text-[8px] tracking-[0.13em] text-white/80 uppercase">
+                {project.visual.category}
+              </span>
+              <span className="font-mono text-[8px] tracking-[0.13em] text-accent uppercase">
+                {project.duration} · {project.specs}
+              </span>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

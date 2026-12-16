@@ -211,8 +211,9 @@ export function Hero() {
       </h1>
       <div className="hero-meta mt-8 flex flex-col justify-between gap-8 border-t border-white/20 pt-5 md:mt-12 md:flex-row md:items-end">
         <p className="max-w-xl text-base leading-relaxed text-white/70 md:text-xl">
-          I build web experiences and code-driven visuals through software
-          engineering, thoughtful interface work, and purposeful motion.
+          I build company profiles, web applications, and code-driven visuals
+          through clean engineering, thoughtful interface work, and purposeful
+          motion.
         </p>
         <a
           href="#about"
