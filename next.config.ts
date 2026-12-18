@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  env: {
+    NEXT_PUBLIC_CURRENT_YEAR: String(new Date().getFullYear()),
+  },
 };
 
 export default nextConfig;
