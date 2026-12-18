@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Rusydi Ahmad Azwari — Creative Developer";
+export const alt = "Rusydi Ahmad Azwari — Full-Stack Web Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -30,7 +30,7 @@ export default function OpenGraphImage() {
         }}
       >
         <span>RUSYDI AHMAD AZWARI</span>
-        <span>PORTFOLIO / WEB &amp; CREATIVE DEVELOPER</span>
+        <span>FULL-STACK WEB DEVELOPER</span>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <div
@@ -42,7 +42,7 @@ export default function OpenGraphImage() {
             letterSpacing: "-0.06em",
           }}
         >
-          Web applications
+          Websites built to
         </div>
         <div
           style={{
@@ -54,7 +54,7 @@ export default function OpenGraphImage() {
             color: "#fa5d29",
           }}
         >
-          &amp; creative visuals.
+          convert &amp; scale.
         </div>
       </div>
       <div
@@ -69,8 +69,8 @@ export default function OpenGraphImage() {
           color: "#b3b3b3",
         }}
       >
-        <span>SELECTED WORK</span>
-        <span>WEB DEVELOPMENT / CREATIVE CODE</span>
+        <span>RUSHDAY.DEV</span>
+        <span>COMPANY PROFILES / E-COMMERCE / WEB APPS</span>
       </div>
     </div>,
     size,
