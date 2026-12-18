@@ -1,13 +1,22 @@
 "use client";
 
 import { useRef } from "react";
-import { skills } from "@/lib/content";
+import { defaultSiteSettings, skills as defaultSkills } from "@/lib/content";
+import type { SiteSkillsIntroSettings, SkillItem } from "@/lib/content.type";
 import { Reveal } from "@/components/Reveal";
 import { SkillRow } from "@/components/skills/SkillRow";
 import { useSkillsAnimation } from "@/components/skills/hooks/useSkillsAnimation";
 import { useSkillsInteractions } from "@/components/skills/hooks/useSkillsInteractions";
 
-export function Skills() {
+type SkillsProps = {
+  skills?: SkillItem[];
+  skillsIntro?: SiteSkillsIntroSettings;
+};
+
+export function Skills({
+  skills = defaultSkills,
+  skillsIntro = defaultSiteSettings.skillsIntro,
+}: SkillsProps) {
   const root = useRef<HTMLElement>(null);
   const activeId = useSkillsInteractions(root);
 
@@ -26,7 +35,7 @@ export function Skills() {
           duration={0.55}
           y={18}
         >
-          <p className="eyebrow">04 / Capabilities</p>
+          <p className="eyebrow">{skillsIntro.eyebrow}</p>
           <h2 className="display section-title mt-7">
             The
             <br />
@@ -35,8 +44,7 @@ export function Skills() {
             <span className="text-accent-ink">tools.</span>
           </h2>
           <p className="mt-7 max-w-sm text-sm leading-relaxed text-ink/60 md:mt-8">
-            I choose tools to suit the work, from building web applications to
-            adding motion and developing visual ideas.
+            {skillsIntro.description}
           </p>
         </Reveal>
         <div className="skills-list" role="group" aria-label="Skills and tools">

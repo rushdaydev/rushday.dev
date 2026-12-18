@@ -1,13 +1,11 @@
-import { skills } from "@/lib/content";
-
-type Skill = (typeof skills)[number];
+import type { SkillItem } from "@/lib/content.type";
 
 type SkillRowProps = {
-  skill: Skill;
+  skill: SkillItem;
   active: boolean;
 };
 
-function SkillMark({ id }: { id: Skill["id"] }) {
+function SkillMark({ id }: { id: SkillItem["id"] }) {
   if (id === "develop") {
     return <path d="M4 4h9v9H4zM19 4h9v9h-9zM4 19h9v9H4zM19 19h9v9h-9z" />;
   }

@@ -1,6 +1,14 @@
+import { defaultSiteSettings } from "@/lib/content";
+import type { SiteWorkIntroSettings } from "@/lib/content.type";
 import { LineMask } from "./LineMask";
 
-export function WorkIntro() {
+type WorkIntroProps = {
+  intro?: SiteWorkIntroSettings;
+};
+
+export function WorkIntro({
+  intro = defaultSiteSettings.workIntro,
+}: WorkIntroProps) {
   return (
     <>
       <header
@@ -16,10 +24,10 @@ export function WorkIntro() {
             className="brand-mark size-[7px] shrink-0 bg-accent"
             aria-hidden="true"
           />
-          <span>02 / Selected work</span>
+          <span>{intro.topbarLabel}</span>
         </a>
         <p className="top-meta m-0 text-right font-mono text-[9px] tracking-[0.12em] text-muted uppercase max-[561px]:max-w-[145px] max-[561px]:text-[8px]">
-          Web applications · Interfaces · Creative tools
+          {intro.topbarMeta}
         </p>
       </header>
 
@@ -29,7 +37,7 @@ export function WorkIntro() {
             className="eyebrow mb-[15px] font-mono text-[9px] tracking-[0.14em] text-muted uppercase"
             data-gsap="intro-eyebrow"
           >
-            Selected work / 2024—2026
+            {intro.eyebrow}
           </p>
           <h2
             className="m-0 max-w-[9ch] font-display text-[clamp(3.8rem,8vw,8rem)] leading-[0.82] font-bold tracking-[-0.078em] text-balance max-[561px]:text-[clamp(3.4rem,15vw,5.1rem)]"
@@ -46,15 +54,14 @@ export function WorkIntro() {
             className="m-0 text-[14px] leading-[1.7] text-muted-deep max-[561px]:text-[13px]"
             data-gsap="intro-copy"
           >
-            A selection of web applications, interfaces, and creative tools. The
-            projects range from an illustration portfolio and internal business
-            software to a workflow for turning articles and scripts into
-            explainer videos.
+            {intro.description}
           </p>
           <ul className="intro-facts m-0 mt-[21px] flex list-none flex-wrap gap-x-[17px] gap-y-[9px] border-t border-ink/17 p-0 pt-[13px] font-mono text-[9px] tracking-[0.08em] text-muted uppercase max-[561px]:gap-x-3 max-[561px]:gap-y-2 max-[561px]:text-[8px]">
-            <li data-gsap="intro-fact">Web applications</li>
-            <li data-gsap="intro-fact">Creative tooling</li>
-            <li data-gsap="intro-fact">Interface systems</li>
+            {intro.facts.map((fact) => (
+              <li key={fact} data-gsap="intro-fact">
+                {fact}
+              </li>
+            ))}
           </ul>
         </div>
       </div>

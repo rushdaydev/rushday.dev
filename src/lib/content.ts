@@ -1,4 +1,9 @@
-import type { FeaturedProject, SupportingProject } from "./content.type";
+import type {
+  FeaturedProject,
+  SiteSettings,
+  SkillItem,
+  SupportingProject,
+} from "./content.type";
 
 export const profile = {
   name: "Rusydi Ahmad Azwari",
@@ -7,6 +12,51 @@ export const profile = {
   github: "https://github.com/rushdaydev",
   fiverr: "https://www.fiverr.com/s/lr3zPY2",
   intro: "I make digital things move, work, and feel like they belong.",
+};
+
+export const defaultSiteSettings: SiteSettings = {
+  profile: {
+    ...profile,
+    timezone: "UTC+7",
+    availability: "Available for selected projects",
+  },
+  hero: {
+    rotatingWords: ["EXPERIENCE", "WEBSITE", "APPLICATION", "VIDEOS"],
+    subtitle:
+      "I build company profiles, web applications, and code-driven visuals through clean engineering, thoughtful interface work, and purposeful motion.",
+  },
+  about: {
+    eyebrow: "01 / A little about me",
+    headingLine1: "Design",
+    headingLine2: "meets",
+    headingAccent: "delivery.",
+    avatarUrl: "media/avatar.a61dd48cdb14.jpg",
+    portraitLabel: "RUSYDI AHMAD AZWARI / BOGOR, ID",
+    lead: "I’m Rusydi, a developer who cares about how digital things work and how they make people feel.",
+    paragraphs: [
+      "My work spans web development, interface design, and code-driven visuals. I can take a project from an early idea or visual reference through to a working digital experience.",
+      "I focus on clear layouts, useful interactions, and the systems that make each experience work. Before moving into development, I worked in telecom infrastructure, where I learned to solve problems under SLA deadlines during long afternoon-to-night shifts. That experience still shapes how I approach development: investigate the issue, understand the constraints, and build a reliable solution.",
+    ],
+  },
+  workIntro: {
+    topbarLabel: "02 / Selected work",
+    topbarMeta: "Web applications · Interfaces · Creative tools",
+    eyebrow: "Selected work / 2024—2026",
+    description:
+      "A selection of web applications, interfaces, and creative tools. The projects range from an illustration portfolio and internal business software to a workflow for turning articles and scripts into explainer videos.",
+    facts: ["Web applications", "Creative tooling", "Interface systems"],
+  },
+  skillsIntro: {
+    eyebrow: "04 / Capabilities",
+    description:
+      "I choose tools to suit the work, from building web applications to adding motion and developing visual ideas.",
+  },
+  contact: {
+    eyebrow: "05 / Available for Web Projects",
+    description:
+      "Need a company profile, landing page, or web application for your business? Send your brief by email—clear scope, clean code, and reliable delivery.",
+    footerNote: "Designed with intention / Built with care ❤️",
+  },
 };
 
 export const projects: [FeaturedProject, ...SupportingProject[]] = [
@@ -185,7 +235,7 @@ export const projects: [FeaturedProject, ...SupportingProject[]] = [
   // },
 ];
 
-export const skills = [
+export const skills: SkillItem[] = [
   {
     id: "develop",
     number: "01",

@@ -4,20 +4,26 @@ import { useRef } from "react";
 import { ArrowDown, ArrowUpRight, Circle } from "lucide-react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import { profile } from "@/lib/content";
+import { defaultSiteSettings } from "@/lib/content";
+import type { SiteHeroSettings, SiteProfileSettings } from "@/lib/content.type";
 
 gsap.registerPlugin(useGSAP);
 
-const HERO_ROTATING_WORDS = [
-  "EXPERIENCE",
-  "WEBSITE",
-  "APPLICATION",
-  "VIDEOS",
-] as const;
+type HeroProps = {
+  profile?: SiteProfileSettings;
+  hero?: SiteHeroSettings;
+};
 
-export function Hero() {
+export function Hero({
+  profile = defaultSiteSettings.profile,
+  hero = defaultSiteSettings.hero,
+}: HeroProps) {
   const root = useRef<HTMLElement>(null);
   const rotateBoxRef = useRef<HTMLSpanElement>(null);
+  const rotatingWords =
+    hero.rotatingWords.length > 0
+      ? hero.rotatingWords
+      : defaultSiteSettings.hero.rotatingWords;
 
   useGSAP(
     (_, contextSafe = (fn) => fn) => {
@@ -172,10 +178,11 @@ export function Hero() {
             stroke="currentColor"
             aria-hidden="true"
           />{" "}
-          Available for selected projects
+          {profile.availability}
         </p>
         <p>
-          {profile.location} <span className="mx-2 text-white/20">/</span> UTC+7
+          {profile.location}{" "}
+          <span className="mx-2 text-white/20">/</span> {profile.timezone}
         </p>
       </div>
       <h1 className="display hero-title max-w-[14ch] uppercase">
@@ -187,15 +194,15 @@ export function Hero() {
         </span>
         <span className="word-mask hero-line">
           <span>
-            <span className="sr-only">experience</span>
+            <span className="sr-only">{rotatingWords[0]?.toLowerCase()}</span>
             <span
               ref={rotateBoxRef}
               aria-hidden="true"
               className="relative inline-grid overflow-hidden bg-accent px-[0.12em] pt-[0.04em] pb-[0.08em] align-baseline text-ink"
             >
-              {HERO_ROTATING_WORDS.map((word, index) => (
+              {rotatingWords.map((word, index) => (
                 <span
-                  key={word}
+                  key={`${word}-${index}`}
                   className={
                     index === 0
                       ? "hero-rotate-word col-start-1 row-start-1 block whitespace-nowrap"
@@ -211,9 +218,7 @@ export function Hero() {
       </h1>
       <div className="hero-meta mt-8 flex flex-col justify-between gap-8 border-t border-white/20 pt-5 md:mt-12 md:flex-row md:items-end">
         <p className="max-w-xl text-base leading-relaxed text-white/70 md:text-xl">
-          I build company profiles, web applications, and code-driven visuals
-          through clean engineering, thoughtful interface work, and purposeful
-          motion.
+          {hero.subtitle}
         </p>
         <a
           href="#about"

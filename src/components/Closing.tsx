@@ -4,10 +4,19 @@ import { useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import { profile } from "@/lib/content";
+import { defaultSiteSettings } from "@/lib/content";
+import type { SiteContactSettings, SiteProfileSettings } from "@/lib/content.type";
 import { Reveal } from "@/components/Reveal";
 
-export function Contact() {
+type ContactProps = {
+  profile?: SiteProfileSettings;
+  contact?: SiteContactSettings;
+};
+
+export function Contact({
+  profile = defaultSiteSettings.profile,
+  contact = defaultSiteSettings.contact,
+}: ContactProps) {
   const root = useRef<HTMLElement>(null);
   const button = useRef<HTMLAnchorElement>(null);
   const [copied, setCopied] = useState(false);
@@ -59,16 +68,14 @@ export function Contact() {
       className="page-gutter section-dark contact-section pb-8 pt-24 md:pt-36"
     >
       <Reveal>
-        <p className="eyebrow">05 / Available for Web Projects</p>
+        <p className="eyebrow">{contact.eyebrow}</p>
         <h2 className="display mt-8 text-[clamp(3.5rem,12vw,11rem)]">
           Let’s make
           <br />
           it <span className="text-accent">matter.</span>
         </h2>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
-          Need a company profile, landing page, or web application for your
-          business? Send your brief by email—clear scope, clean code, and
-          reliable delivery.
+          {contact.description}
         </p>
       </Reveal>
       <div className="mt-10 flex flex-col justify-between gap-8 border-t border-white/20 py-6 md:mt-14 md:flex-row md:items-end">
@@ -131,7 +138,7 @@ export function Contact() {
         <span>
           © {process.env.NEXT_PUBLIC_CURRENT_YEAR} {profile.name}
         </span>
-        <span>Designed with intention / Built with care ❤️</span>
+        <span>{contact.footerNote}</span>
         <span>{profile.location}</span>
       </footer>
     </section>

@@ -1,38 +1,56 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { profile } from "@/lib/content";
+import { defaultSiteSettings } from "@/lib/content";
+import type { SiteAboutSettings, SiteProfileSettings } from "@/lib/content.type";
 import { assetUrl } from "@/lib/assets";
 import { Reveal } from "@/components/Reveal";
 
-export function About() {
+type AboutProps = {
+  profile?: SiteProfileSettings;
+  about?: SiteAboutSettings;
+};
+
+function resolveAvatarSrc(avatarRef: string): string {
+  const trimmed = avatarRef.trim();
+  if (
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("http://") ||
+    trimmed.startsWith("/")
+  ) {
+    return trimmed;
+  }
+  return assetUrl(trimmed || "media/avatar.a61dd48cdb14.jpg", "/media/avatar.jpg");
+}
+
+export function About({
+  profile = defaultSiteSettings.profile,
+  about = defaultSiteSettings.about,
+}: AboutProps) {
+  const avatarSrc = resolveAvatarSrc(about.avatarUrl);
+
   return (
     <section id="about" className="section-light page-gutter py-24 md:py-40">
       <div className="grid gap-12 md:grid-cols-[.85fr_1.15fr] md:gap-20">
         <div className="about-portrait-grid">
           <Reveal>
-            <p className="eyebrow">01 / A little about me</p>
+            <p className="eyebrow">{about.eyebrow}</p>
             <h2 className="display section-title mt-8">
-              Design
+              {about.headingLine1}
               <br />
-              meets
+              {about.headingLine2}
               <br />
-              <span className="text-accent-ink">delivery.</span>
+              <span className="text-accent-ink">{about.headingAccent}</span>
             </h2>
           </Reveal>
           <Reveal className="about-portrait-wrap" delay={0.08} clip>
             <Image
-              src={assetUrl(
-                "media/avatar.a61dd48cdb14.jpg",
-                "/media/avatar.jpg",
-              )}
-              alt="Portrait of Rusydi Ahmad Azwari"
+              src={avatarSrc}
+              alt={`Portrait of ${profile.name}`}
               fill
               sizes="(max-width: 767px) 72vw, 28vw"
               className="about-portrait-image"
             />
-            <span className="about-portrait-label">
-              RUSYDI AHMAD AZWARI / BOGOR, ID
-            </span>
+            <span className="about-portrait-label">{about.portraitLabel}</span>
           </Reveal>
         </div>
         <Reveal
@@ -41,23 +59,16 @@ export function About() {
         >
           <div>
             <p className="about-lead max-w-2xl text-xl leading-relaxed md:text-3xl md:leading-[1.35]">
-              I’m Rusydi, a developer who cares about how digital things work{" "}
-              <em className="font-serif">and</em> how they make people feel.
+              {about.lead}
             </p>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/60">
-              My work spans web development, interface design, and code-driven
-              visuals. I can take a project from an early idea or visual
-              reference through to a working digital experience.
-            </p>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/60">
-              I focus on clear layouts, useful interactions, and the systems
-              that make each experience work. Before moving into development, I
-              worked in telecom infrastructure, where I learned to solve
-              problems under SLA deadlines during long afternoon-to-night
-              shifts. That experience still shapes how I approach development:
-              investigate the issue, understand the constraints, and build a
-              reliable solution.
-            </p>
+            {about.paragraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className="mt-6 max-w-xl text-base leading-relaxed text-ink/60"
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
           <a
             href={`mailto:${profile.email}`}
