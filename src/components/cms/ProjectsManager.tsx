@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   ArrowDown,
   ArrowUp,
+  Copy,
   Eye,
   EyeOff,
   Pencil,
@@ -21,12 +22,15 @@ import type {
 } from "@/lib/content.type";
 import {
   deleteProjectAction,
+  duplicateProjectAction,
   reorderProjectAction,
   saveProjectAction,
   setFeaturedProjectAction,
   toggleProjectPublishAction,
 } from "@/app/cms/actions";
+import { hasUnsavedChanges } from "@/lib/cms/quickWins";
 import { CmsToast, type ToastState } from "./CmsToast";
+import { useUnsavedGuard } from "./useUnsavedGuard";
 
 type ProjectsManagerProps = {
   initialProjects: CmsProjectRecord[];
@@ -172,6 +176,11 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
   const [form, setForm] = useState<ProjectFormState>(() =>
     createEmptyProjectForm(initialProjects.length + 1),
   );
+  const [initialFormSnapshot, setInitialFormSnapshot] =
+    useState<ProjectFormState>(() =>
+      createEmptyProjectForm(initialProjects.length + 1),
+    );
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [slugTouched, setSlugTouched] = useState(false);
   const [previewFailed, setPreviewFailed] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -180,6 +189,10 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
   );
   const [toast, setToast] = useState<ToastState>(null);
   const [isPending, startTransition] = useTransition();
+
+  const isEditorDirty =
+    editorOpen && hasUnsavedChanges(initialFormSnapshot, form);
+  useUnsavedGuard(isEditorDirty);
 
   const filteredProjects = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -197,7 +210,10 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
   }, [initialProjects, search, filter]);
 
   const openCreateModal = () => {
-    setForm(createEmptyProjectForm(initialProjects.length + 1));
+    const nextForm = createEmptyProjectForm(initialProjects.length + 1);
+    setForm(nextForm);
+    setInitialFormSnapshot(nextForm);
+    setConfirmDiscard(false);
     setSlugTouched(false);
     setPreviewFailed(false);
     setFieldErrors({});
@@ -205,11 +221,28 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
   };
 
   const openEditModal = (record: CmsProjectRecord) => {
-    setForm(recordToFormState(record));
+    const nextForm = recordToFormState(record);
+    setForm(nextForm);
+    setInitialFormSnapshot(nextForm);
+    setConfirmDiscard(false);
     setSlugTouched(true);
     setPreviewFailed(false);
     setFieldErrors({});
     setEditorOpen(true);
+  };
+
+  const requestCloseEditor = () => {
+    if (isEditorDirty) {
+      setConfirmDiscard(true);
+      return;
+    }
+    setConfirmDiscard(false);
+    setEditorOpen(false);
+  };
+
+  const handleConfirmDiscard = () => {
+    setConfirmDiscard(false);
+    setEditorOpen(false);
   };
 
   const handleSave = (event: React.FormEvent) => {
@@ -251,6 +284,7 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
         return;
       }
 
+      setConfirmDiscard(false);
       setEditorOpen(false);
       router.refresh();
       setToast({
@@ -305,6 +339,24 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
         return;
       }
       router.refresh();
+    });
+  };
+
+  const handleDuplicate = (project: CmsProjectRecord) => {
+    startTransition(async () => {
+      const result = await duplicateProjectAction(project.id);
+      if (!result.ok) {
+        setToast({
+          tone: "error",
+          message: result.error ?? "Duplicate failed.",
+        });
+        return;
+      }
+      router.refresh();
+      setToast({
+        tone: "success",
+        message: `"${result.data?.title ?? `${project.title} (Copy)`}" created as Draft.`,
+      });
     });
   };
 
@@ -411,7 +463,7 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
         </div>
       ) : (
         <div className="border border-white/10 bg-surface">
-          <div className="hidden grid-cols-[56px_minmax(0,1.6fr)_130px_130px_190px] items-center gap-4 border-b border-white/10 px-4 py-3 font-mono text-[11px] text-white/45 md:grid">
+          <div className="hidden grid-cols-[56px_minmax(0,1.6fr)_130px_130px_220px] items-center gap-4 border-b border-white/10 px-4 py-3 font-mono text-[11px] text-white/45 md:grid">
             <span>No.</span>
             <span>Project</span>
             <span>Role</span>
@@ -423,7 +475,7 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
             {filteredProjects.map((project, index) => (
               <li
                 key={project.id}
-                className="grid grid-cols-1 items-center gap-3 px-4 py-3.5 transition-colors hover:bg-white/[0.02] md:grid-cols-[56px_minmax(0,1.6fr)_130px_130px_190px] md:gap-4"
+                className="grid grid-cols-1 items-center gap-3 px-4 py-3.5 transition-colors hover:bg-white/[0.02] md:grid-cols-[56px_minmax(0,1.6fr)_130px_130px_220px] md:gap-4"
               >
                 <span className="font-mono text-xs tabular-nums text-white/50">
                   {project.number}
@@ -516,8 +568,19 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
                   <button
                     type="button"
                     disabled={isPending}
+                    onClick={() => handleDuplicate(project)}
+                    aria-label={`Duplicate ${project.title}`}
+                    title="Duplicate as Draft"
+                    className="grid size-8 cursor-pointer place-items-center text-white/55 transition-colors hover:bg-white/5 hover:text-white disabled:opacity-35"
+                  >
+                    <Copy size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isPending}
                     onClick={() => openEditModal(project)}
                     aria-label={`Edit ${project.title}`}
+                    title="Edit"
                     className="grid size-8 cursor-pointer place-items-center text-white/65 transition-colors hover:bg-white/5 hover:text-white disabled:opacity-35"
                   >
                     <Pencil size={14} />
@@ -527,6 +590,7 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
                     disabled={isPending}
                     onClick={() => setDeleteTarget(project)}
                     aria-label={`Delete ${project.title}`}
+                    title="Delete"
                     className="grid size-8 cursor-pointer place-items-center text-white/50 transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:opacity-35"
                   >
                     <Trash2 size={14} />
@@ -547,18 +611,25 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
           aria-labelledby="project-editor-title"
         >
           <div className="flex h-full w-full max-w-2xl flex-col border-l border-white/15 bg-surface text-white">
-            <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-              <h2
-                id="project-editor-title"
-                className="font-display text-xl font-bold tracking-tight"
-              >
-                {form.id ? `Edit ${form.title}` : "New Project"}
-              </h2>
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-4">
+              <div className="flex min-w-0 items-baseline gap-3">
+                <h2
+                  id="project-editor-title"
+                  className="truncate font-display text-xl font-bold tracking-tight"
+                >
+                  {form.id ? `Edit ${form.title}` : "New Project"}
+                </h2>
+                {isEditorDirty && (
+                  <span className="shrink-0 text-xs font-medium text-amber-400">
+                    Unsaved changes
+                  </span>
+                )}
+              </div>
               <button
                 type="button"
-                onClick={() => setEditorOpen(false)}
+                onClick={requestCloseEditor}
                 aria-label="Close editor"
-                className="grid size-9 cursor-pointer place-items-center text-white/55 hover:text-white"
+                className="grid size-9 shrink-0 cursor-pointer place-items-center text-white/55 hover:text-white"
               >
                 <X size={18} />
               </button>
@@ -1257,21 +1328,47 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
                 )}
               </div>
 
-              <div className="flex items-center justify-end gap-3 border-t border-white/10 px-6 py-4">
-                <button
-                  type="button"
-                  onClick={() => setEditorOpen(false)}
-                  className="min-h-10 cursor-pointer border border-white/15 px-4 text-sm text-white/75 transition-colors hover:border-white/30 hover:text-white"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={isPending}
-                  className="min-h-10 cursor-pointer bg-accent px-5 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover disabled:opacity-50"
-                >
-                  {isPending ? "Saving..." : "Save Project"}
-                </button>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-6 py-4">
+                {confirmDiscard ? (
+                  <>
+                    <p className="text-sm text-amber-400">
+                      Discard unsaved changes?
+                    </p>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDiscard(false)}
+                        className="min-h-10 cursor-pointer border border-white/15 px-4 text-sm text-white/75 transition-colors hover:border-white/30 hover:text-white"
+                      >
+                        Keep editing
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleConfirmDiscard}
+                        className="min-h-10 cursor-pointer bg-red-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-red-500"
+                      >
+                        Discard
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <div className="flex w-full items-center justify-end gap-3">
+                    <button
+                      type="button"
+                      onClick={requestCloseEditor}
+                      className="min-h-10 cursor-pointer border border-white/15 px-4 text-sm text-white/75 transition-colors hover:border-white/30 hover:text-white"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={isPending}
+                      className="min-h-10 cursor-pointer bg-accent px-5 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover disabled:opacity-50"
+                    >
+                      {isPending ? "Saving..." : "Save Project"}
+                    </button>
+                  </div>
+                )}
               </div>
             </form>
           </div>

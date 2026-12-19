@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowRight, AlertCircle } from "lucide-react";
+import { BackupExportButton } from "@/components/cms/BackupExportButton";
 import {
   getCmsProjects,
   getCmsSiteSettings,
@@ -25,14 +26,17 @@ async function OverviewContent() {
 
   return (
     <div className="space-y-8">
-      <div className="border-b border-white/10 pb-6">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-white">
-          Overview
-        </h1>
-        <p className="mt-1.5 text-sm text-white/60">
-          Direct content control for {settingsResult.settings.profile.name}.
-          Changes publish immediately to rushday.dev.
-        </p>
+      <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
+        <div>
+          <h1 className="font-display text-3xl font-bold tracking-tight text-white">
+            Overview
+          </h1>
+          <p className="mt-1.5 text-sm text-white/60">
+            Direct content control for {settingsResult.settings.profile.name}.
+            Changes publish immediately to rushday.dev.
+          </p>
+        </div>
+        <BackupExportButton />
       </div>
 
       {firstError && (

@@ -4,7 +4,9 @@ import { useState, useTransition } from "react";
 import { Plus, Save, Trash2 } from "lucide-react";
 import type { SiteSettings } from "@/lib/content.type";
 import { updateSiteSettingsAction } from "@/app/cms/actions";
+import { hasUnsavedChanges } from "@/lib/cms/quickWins";
 import { CmsToast, type ToastState } from "./CmsToast";
+import { useUnsavedGuard } from "./useUnsavedGuard";
 
 type SiteSettingsEditorProps = {
   initialSettings: SiteSettings;
@@ -31,10 +33,15 @@ export function SiteSettingsEditor({
 }: SiteSettingsEditorProps) {
   const [activeTab, setActiveTab] = useState<SectionTab>("profile");
   const [form, setForm] = useState<SiteSettings>(initialSettings);
+  const [savedSnapshot, setSavedSnapshot] =
+    useState<SiteSettings>(initialSettings);
   const [avatarError, setAvatarError] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [toast, setToast] = useState<ToastState>(null);
   const [isPending, startTransition] = useTransition();
+
+  const isDirty = hasUnsavedChanges(savedSnapshot, form);
+  useUnsavedGuard(isDirty);
 
   const handleSave = () => {
     setFieldErrors({});
@@ -49,10 +56,12 @@ export function SiteSettingsEditor({
         return;
       }
 
-      setForm((prev) => ({
-        ...prev,
-        updatedAt: result.data?.updatedAt ?? prev.updatedAt,
-      }));
+      const nextSaved: SiteSettings = {
+        ...form,
+        updatedAt: result.data?.updatedAt ?? form.updatedAt,
+      };
+      setForm(nextSaved);
+      setSavedSnapshot(nextSaved);
       setToast({
         tone: "success",
         message: "Site content saved and published live.",
@@ -92,15 +101,22 @@ export function SiteSettingsEditor({
             contact details.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleSave}
-          disabled={isPending}
-          className="inline-flex min-h-10 shrink-0 cursor-pointer items-center justify-center gap-2 bg-accent px-5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap"
-        >
-          <Save size={15} aria-hidden="true" />
-          <span>{isPending ? "Saving..." : "Save & Publish"}</span>
-        </button>
+        <div className="flex items-center gap-4">
+          {isDirty && (
+            <span className="text-xs font-medium text-amber-400 whitespace-nowrap">
+              Unsaved changes
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={handleSave}
+            disabled={isPending}
+            className="inline-flex min-h-10 shrink-0 cursor-pointer items-center justify-center gap-2 bg-accent px-5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap"
+          >
+            <Save size={15} aria-hidden="true" />
+            <span>{isPending ? "Saving..." : "Save & Publish"}</span>
+          </button>
+        </div>
       </div>
 
       {/* Segmented Section Tabs */}

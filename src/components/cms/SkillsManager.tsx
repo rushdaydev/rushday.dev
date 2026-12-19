@@ -20,7 +20,9 @@ import {
   saveSkillAction,
   toggleSkillPublishAction,
 } from "@/app/cms/actions";
+import { hasUnsavedChanges } from "@/lib/cms/quickWins";
 import { CmsToast, type ToastState } from "./CmsToast";
+import { useUnsavedGuard } from "./useUnsavedGuard";
 
 type SkillsManagerProps = {
   initialSkills: CmsSkillRecord[];
@@ -71,10 +73,17 @@ export function SkillsManager({ initialSkills }: SkillsManagerProps) {
   const [form, setForm] = useState<SkillFormState>(() =>
     emptySkillForm(initialSkills.length + 1),
   );
+  const [initialFormSnapshot, setInitialFormSnapshot] =
+    useState<SkillFormState>(() => emptySkillForm(initialSkills.length + 1));
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [deleteTarget, setDeleteTarget] = useState<CmsSkillRecord | null>(null);
   const [toast, setToast] = useState<ToastState>(null);
   const [isPending, startTransition] = useTransition();
+
+  const isEditorDirty =
+    editorOpen && hasUnsavedChanges(initialFormSnapshot, form);
+  useUnsavedGuard(isEditorDirty);
 
   const filteredSkills = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -91,14 +100,17 @@ export function SkillsManager({ initialSkills }: SkillsManagerProps) {
   }, [initialSkills, search, filter]);
 
   const openCreate = () => {
-    setForm(emptySkillForm(initialSkills.length + 1));
+    const nextForm = emptySkillForm(initialSkills.length + 1);
+    setForm(nextForm);
+    setInitialFormSnapshot(nextForm);
+    setConfirmDiscard(false);
     setSlugTouched(false);
     setFieldErrors({});
     setEditorOpen(true);
   };
 
   const openEdit = (skill: CmsSkillRecord) => {
-    setForm({
+    const nextForm: SkillFormState = {
       id: skill.id,
       slug: skill.slug,
       number: skill.number,
@@ -107,10 +119,27 @@ export function SkillsManager({ initialSkills }: SkillsManagerProps) {
       summary: skill.summary,
       sort_order: skill.sort_order,
       is_published: skill.is_published,
-    });
+    };
+    setForm(nextForm);
+    setInitialFormSnapshot(nextForm);
+    setConfirmDiscard(false);
     setSlugTouched(true);
     setFieldErrors({});
     setEditorOpen(true);
+  };
+
+  const requestCloseEditor = () => {
+    if (isEditorDirty) {
+      setConfirmDiscard(true);
+      return;
+    }
+    setConfirmDiscard(false);
+    setEditorOpen(false);
+  };
+
+  const handleConfirmDiscard = () => {
+    setConfirmDiscard(false);
+    setEditorOpen(false);
   };
 
   const handleSave = (event: React.FormEvent) => {
@@ -129,6 +158,7 @@ export function SkillsManager({ initialSkills }: SkillsManagerProps) {
         });
         return;
       }
+      setConfirmDiscard(false);
       setEditorOpen(false);
       router.refresh();
       setToast({
@@ -380,18 +410,25 @@ export function SkillsManager({ initialSkills }: SkillsManagerProps) {
           aria-labelledby="skill-editor-title"
         >
           <div className="w-full max-w-lg border border-white/15 bg-surface text-white">
-            <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-              <h2
-                id="skill-editor-title"
-                className="font-display text-xl font-bold"
-              >
-                {form.id ? `Edit ${form.group_name}` : "New Capability"}
-              </h2>
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-4">
+              <div className="flex min-w-0 items-baseline gap-3">
+                <h2
+                  id="skill-editor-title"
+                  className="truncate font-display text-xl font-bold"
+                >
+                  {form.id ? `Edit ${form.group_name}` : "New Capability"}
+                </h2>
+                {isEditorDirty && (
+                  <span className="shrink-0 text-xs font-medium text-amber-400">
+                    Unsaved changes
+                  </span>
+                )}
+              </div>
               <button
                 type="button"
-                onClick={() => setEditorOpen(false)}
+                onClick={requestCloseEditor}
                 aria-label="Close editor"
-                className="grid size-9 cursor-pointer place-items-center text-white/55 hover:text-white"
+                className="grid size-9 shrink-0 cursor-pointer place-items-center text-white/55 hover:text-white"
               >
                 <X size={18} />
               </button>
@@ -526,21 +563,47 @@ export function SkillsManager({ initialSkills }: SkillsManagerProps) {
                 <span>Published on rushday.dev</span>
               </label>
 
-              <div className="flex justify-end gap-3 border-t border-white/10 pt-4">
-                <button
-                  type="button"
-                  onClick={() => setEditorOpen(false)}
-                  className="min-h-10 cursor-pointer border border-white/15 px-4 text-sm text-white/75 hover:border-white/30 hover:text-white"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={isPending}
-                  className="min-h-10 cursor-pointer bg-accent px-5 text-sm font-semibold text-ink hover:bg-accent-hover disabled:opacity-50"
-                >
-                  {isPending ? "Saving..." : "Save Capability"}
-                </button>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                {confirmDiscard ? (
+                  <>
+                    <p className="text-sm text-amber-400">
+                      Discard unsaved changes?
+                    </p>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDiscard(false)}
+                        className="min-h-10 cursor-pointer border border-white/15 px-4 text-sm text-white/75 hover:border-white/30 hover:text-white"
+                      >
+                        Keep editing
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleConfirmDiscard}
+                        className="min-h-10 cursor-pointer bg-red-600 px-4 text-sm font-semibold text-white hover:bg-red-500"
+                      >
+                        Discard
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <div className="flex w-full justify-end gap-3">
+                    <button
+                      type="button"
+                      onClick={requestCloseEditor}
+                      className="min-h-10 cursor-pointer border border-white/15 px-4 text-sm text-white/75 hover:border-white/30 hover:text-white"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={isPending}
+                      className="min-h-10 cursor-pointer bg-accent px-5 text-sm font-semibold text-ink hover:bg-accent-hover disabled:opacity-50"
+                    >
+                      {isPending ? "Saving..." : "Save Capability"}
+                    </button>
+                  </div>
+                )}
               </div>
             </form>
           </div>

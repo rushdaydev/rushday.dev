@@ -3,7 +3,18 @@
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { CMS_CACHE_TAGS } from "@/lib/content-repository";
+import {
+  CMS_CACHE_TAGS,
+  getCmsProjects,
+  getCmsSiteSettings,
+  getCmsSkills,
+} from "@/lib/content-repository";
+import {
+  buildCmsBackupPayload,
+  buildDuplicatedProjectPayload,
+  getBackupFilename,
+  serializeCmsBackup,
+} from "@/lib/cms/quickWins";
 import {
   formatZodErrors,
   loginSchema,
@@ -11,6 +22,8 @@ import {
   siteSettingsSchema,
   skillInputSchema,
 } from "@/lib/cms/validation";
+import type { CmsProjectRecord } from "@/lib/content.type";
+import { siteUrl } from "@/lib/site";
 import { getCmsOwnerUserId } from "@/lib/supabase/config";
 import {
   createServerSupabaseClient,
@@ -576,3 +589,109 @@ export async function deleteSkillAction(id: string): Promise<ActionResult> {
 
   return { ok: true };
 }
+
+// ============================================================================
+// Project Duplication & Full JSON Backup Actions
+// ============================================================================
+
+export async function duplicateProjectAction(
+  id: string,
+): Promise<ActionResult<{ id: string; title: string }>> {
+  const auth = await requireCmsOwner();
+  if (!auth.authenticated) {
+    return { ok: false, error: auth.message };
+  }
+
+  if (!uuidSchema.safeParse(id).success) {
+    return { ok: false, error: "Invalid project ID." };
+  }
+
+  const [{ data: source, error: sourceError }, { data: existing, error: listError }] =
+    await Promise.all([
+      auth.supabase.from("projects").select("*").eq("id", id).maybeSingle(),
+      auth.supabase.from("projects").select("slug, sort_order"),
+    ]);
+
+  if (sourceError) {
+    return { ok: false, error: sourceError.message };
+  }
+  if (!source) {
+    return { ok: false, error: "Project not found." };
+  }
+  if (listError) {
+    return { ok: false, error: listError.message };
+  }
+
+  const duplicatedPayload = buildDuplicatedProjectPayload(
+    source as CmsProjectRecord,
+    existing ?? [],
+  );
+
+  const { data: inserted, error: insertError } = await auth.supabase
+    .from("projects")
+    .insert(duplicatedPayload)
+    .select("id, title")
+    .single();
+
+  if (insertError || !inserted) {
+    return {
+      ok: false,
+      error: insertError?.message ?? "Failed to duplicate project.",
+    };
+  }
+
+  updateTag(CMS_CACHE_TAGS.all);
+  updateTag(CMS_CACHE_TAGS.projects);
+
+  return {
+    ok: true,
+    data: { id: inserted.id, title: inserted.title },
+  };
+}
+
+export async function exportCmsBackupAction(): Promise<
+  ActionResult<{
+    filename: string;
+    json: string;
+    counts: { projects: number; skills: number };
+  }>
+> {
+  const auth = await requireCmsOwner();
+  if (!auth.authenticated) {
+    return { ok: false, error: auth.message };
+  }
+
+  const [settingsResult, projectsResult, skillsResult] = await Promise.all([
+    getCmsSiteSettings(),
+    getCmsProjects(),
+    getCmsSkills(),
+  ]);
+
+  const fetchError =
+    settingsResult.error ?? projectsResult.error ?? skillsResult.error;
+  if (fetchError) {
+    return {
+      ok: false,
+      error: `Failed to read CMS data for backup: ${fetchError}`,
+    };
+  }
+
+  const exportedAt = new Date().toISOString();
+  const payload = buildCmsBackupPayload({
+    siteUrl,
+    exportedAt,
+    settings: settingsResult.settings,
+    projects: projectsResult.projects,
+    skills: skillsResult.skills,
+  });
+
+  return {
+    ok: true,
+    data: {
+      filename: getBackupFilename(exportedAt),
+      json: serializeCmsBackup(payload),
+      counts: payload.counts,
+    },
+  };
+}
+

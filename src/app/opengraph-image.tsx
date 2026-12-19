@@ -1,10 +1,16 @@
 import { ImageResponse } from "next/og";
+import { buildOpenGraphModel } from "@/lib/cms/quickWins";
+import { getPublicSiteSettings } from "@/lib/content-repository";
+import { siteUrl } from "@/lib/site";
 
-export const alt = "Rusydi Ahmad Azwari — Full-Stack Web Developer";
+export const alt = "Rusydi Ahmad Azwari — Web & Creative Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const settings = await getPublicSiteSettings();
+  const og = buildOpenGraphModel(settings, siteUrl);
+
   return new ImageResponse(
     <div
       style={{
@@ -29,8 +35,8 @@ export default function OpenGraphImage() {
           color: "#b3b3b3",
         }}
       >
-        <span>RUSYDI AHMAD AZWARI</span>
-        <span>FULL-STACK WEB DEVELOPER</span>
+        <span>{og.name}</span>
+        <span>{og.roleLabel}</span>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <div
@@ -42,7 +48,7 @@ export default function OpenGraphImage() {
             letterSpacing: "-0.06em",
           }}
         >
-          Websites built to
+          {og.headlineTop}
         </div>
         <div
           style={{
@@ -54,7 +60,7 @@ export default function OpenGraphImage() {
             color: "#fa5d29",
           }}
         >
-          convert &amp; scale.
+          {og.headlineAccent}
         </div>
       </div>
       <div
@@ -69,8 +75,8 @@ export default function OpenGraphImage() {
           color: "#b3b3b3",
         }}
       >
-        <span>RUSHDAY.DEV</span>
-        <span>COMPANY PROFILES / E-COMMERCE / WEB APPS</span>
+        <span>{og.hostLabel}</span>
+        <span>{og.factsLine}</span>
       </div>
     </div>,
     size,
