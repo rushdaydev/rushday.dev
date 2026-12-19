@@ -409,8 +409,8 @@ export function SkillsManager({ initialSkills }: SkillsManagerProps) {
           aria-modal="true"
           aria-labelledby="skill-editor-title"
         >
-          <div className="w-full max-w-lg border border-white/15 bg-surface text-white">
-            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-4">
+          <div className="flex max-h-[90vh] w-full max-w-lg flex-col border border-white/15 bg-surface text-white">
+            <div className="flex shrink-0 items-center justify-between gap-4 border-b border-white/10 px-6 py-4">
               <div className="flex min-w-0 items-baseline gap-3">
                 <h2
                   id="skill-editor-title"
@@ -434,7 +434,14 @@ export function SkillsManager({ initialSkills }: SkillsManagerProps) {
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="space-y-4 p-6">
+            <form
+              onSubmit={handleSave}
+              className="flex min-h-0 flex-1 flex-col overflow-hidden"
+            >
+              <div
+                data-lenis-prevent
+                className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-6"
+              >
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <label htmlFor="skill-num" className={LABEL_CLASS}>
@@ -563,7 +570,9 @@ export function SkillsManager({ initialSkills }: SkillsManagerProps) {
                 <span>Published on rushday.dev</span>
               </label>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+              </div>
+
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-white/10 px-6 py-4">
                 {confirmDiscard ? (
                   <>
                     <p className="text-sm text-amber-400">

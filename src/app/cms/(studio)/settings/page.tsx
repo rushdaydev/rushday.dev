@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import { AlertCircle } from "lucide-react";
 import { SiteSettingsEditor } from "@/components/cms/SiteSettingsEditor";
+import { isR2Configured } from "@/lib/cms/r2";
 import { getCmsSiteSettings } from "@/lib/content-repository";
 
 async function SettingsContent() {
   const { settings, error } = await getCmsSiteSettings();
+  const r2UploadEnabled = isR2Configured();
 
   return (
     <div className="space-y-6">
@@ -17,7 +19,10 @@ async function SettingsContent() {
           <span className="font-mono text-xs">{error}</span>
         </div>
       )}
-      <SiteSettingsEditor initialSettings={settings} />
+      <SiteSettingsEditor
+        initialSettings={settings}
+        r2UploadEnabled={r2UploadEnabled}
+      />
     </div>
   );
 }

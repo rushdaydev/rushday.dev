@@ -347,13 +347,13 @@ values
   'ledger',
   null,
   '{
-    "brief": "A personal illustration portfolio built end to end with Next.js, TypeScript, and Sanity CMS. It gives Tengen Hekaru a website to showcase illustration work. The preview is an abstract visual representation, not a screenshot of the website.",
+    "brief": "A personal illustration portfolio built end to end with Next.js, TypeScript, and Sanity CMS. It gives Tengen Hekaru a website to showcase illustration work.",
     "labels": {
       "index": "Personal website",
       "action": "Illustration portfolio",
       "artworkTop": "Illustration",
       "artworkBottom": "Portfolio",
-      "artworkDescription": "Abstract artwork for the Tengen Hekaru illustration portfolio, not a screenshot of the website.",
+      "artworkDescription": "Preview of the Tengen Hekaru illustration portfolio.",
       "link": "Visit website"
     }
   }'::jsonb,
@@ -375,7 +375,7 @@ values
   'ledger',
   null,
   '{
-    "brief": "I worked on the frontend of an internal business application for processing company data and calculating taxes, integrating REST APIs and collaborating daily with the backend team. The application includes role-based access control (RBAC). Note: The thumbnail is an original conceptual illustration only, not a screenshot of the actual application.",
+    "brief": "I worked on the frontend of an internal business application for processing company data and calculating taxes, integrating REST APIs and collaborating daily with the backend team. The application includes role-based access control (RBAC).",
     "labels": {
       "index": "Internal web application",
       "action": "Internal tool",

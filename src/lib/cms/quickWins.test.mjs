@@ -6,7 +6,10 @@ import {
   buildOpenGraphModel,
   buildSiteMetadata,
   getBackupFilename,
+  hasIllustrationDisclaimer,
   hasUnsavedChanges,
+  ILLUSTRATION_DISCLAIMER_LABEL,
+  resolveIllustrationDisclaimer,
   serializeCmsBackup,
 } from "./quickWins.ts";
 
@@ -279,3 +282,16 @@ test("hasUnsavedChanges detects nested mutations and ignores key order", () => {
     false,
   );
 });
+
+test("illustration disclaimer helpers map boolean checkbox state cleanly", () => {
+  assert.equal(hasIllustrationDisclaimer(undefined), false);
+  assert.equal(hasIllustrationDisclaimer(""), false);
+  assert.equal(hasIllustrationDisclaimer("   "), false);
+  assert.equal(hasIllustrationDisclaimer("Illustration only"), true);
+  assert.equal(
+    resolveIllustrationDisclaimer(true),
+    ILLUSTRATION_DISCLAIMER_LABEL,
+  );
+  assert.equal(resolveIllustrationDisclaimer(false), "");
+});
+

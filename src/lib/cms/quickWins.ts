@@ -279,3 +279,16 @@ export function hasUnsavedChanges(
     JSON.stringify(canonicalize(currentValue))
   );
 }
+
+export const ILLUSTRATION_DISCLAIMER_LABEL = "Illustration only";
+
+export function hasIllustrationDisclaimer(
+  disclaimer?: string | null,
+): boolean {
+  return Boolean(disclaimer && disclaimer.trim().length > 0);
+}
+
+export function resolveIllustrationDisclaimer(enabled: boolean): string {
+  return enabled ? ILLUSTRATION_DISCLAIMER_LABEL : "";
+}
+

@@ -29,25 +29,31 @@ function ScrollSync() {
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState<
-    boolean | null
-  >(null);
+  const [smoothScrollEnabled, setSmoothScrollEnabled] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+    const updateScrollMode = () => {
+      const hostname = window.location.hostname.toLowerCase();
+      const isCms =
+        pathname.startsWith("/cms") ||
+        hostname === "cms.rushday.dev" ||
+        hostname.startsWith("cms.");
+      setSmoothScrollEnabled(!isCms && !mediaQuery.matches);
+    };
 
-    updatePreference();
-    mediaQuery.addEventListener("change", updatePreference);
-    return () => mediaQuery.removeEventListener("change", updatePreference);
-  }, []);
-
-  useEffect(() => {
-    ScrollTrigger.refresh();
-    history.scrollRestoration = "auto";
+    updateScrollMode();
+    mediaQuery.addEventListener("change", updateScrollMode);
+    return () => mediaQuery.removeEventListener("change", updateScrollMode);
   }, [pathname]);
 
-  if (prefersReducedMotion !== false) return <>{children}</>;
+  useEffect(() => {
+    if (!smoothScrollEnabled) return;
+    ScrollTrigger.refresh();
+    history.scrollRestoration = "auto";
+  }, [pathname, smoothScrollEnabled]);
+
+  if (!smoothScrollEnabled) return <>{children}</>;
 
   return (
     <ReactLenis root options={{ autoRaf: false, smoothWheel: true }}>
@@ -56,3 +62,4 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     </ReactLenis>
   );
 }
+

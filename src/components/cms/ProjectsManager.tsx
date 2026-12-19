@@ -28,12 +28,19 @@ import {
   setFeaturedProjectAction,
   toggleProjectPublishAction,
 } from "@/app/cms/actions";
-import { hasUnsavedChanges } from "@/lib/cms/quickWins";
+import {
+  hasIllustrationDisclaimer,
+  hasUnsavedChanges,
+  ILLUSTRATION_DISCLAIMER_LABEL,
+  resolveIllustrationDisclaimer,
+} from "@/lib/cms/quickWins";
 import { CmsToast, type ToastState } from "./CmsToast";
+import { R2ImageUploadButton } from "./R2ImageUploadButton";
 import { useUnsavedGuard } from "./useUnsavedGuard";
 
 type ProjectsManagerProps = {
   initialProjects: CmsProjectRecord[];
+  r2UploadEnabled?: boolean;
 };
 
 type StatusFilter = "all" | "published" | "draft";
@@ -168,7 +175,10 @@ function recordToFormState(record: CmsProjectRecord): ProjectFormState {
   };
 }
 
-export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
+export function ProjectsManager({
+  initialProjects,
+  r2UploadEnabled = false,
+}: ProjectsManagerProps) {
   const router = useRouter();
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<StatusFilter>("all");
@@ -637,9 +647,12 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
 
             <form
               onSubmit={handleSave}
-              className="flex flex-1 flex-col overflow-hidden"
+              className="flex min-h-0 flex-1 flex-col overflow-hidden"
             >
-              <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
+              <div
+                data-lenis-prevent
+                className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-6 py-6"
+              >
                 {/* Core Fields */}
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
@@ -818,9 +831,28 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
                 <div className="grid gap-4 border-t border-white/10 pt-5 sm:grid-cols-[1fr_140px]">
                   <div className="space-y-4">
                     <div>
-                      <label htmlFor="proj-image" className={LABEL_CLASS}>
-                        Thumbnail Image URL (Cloudflare R2 or /path)
-                      </label>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <label htmlFor="proj-image" className={LABEL_CLASS}>
+                          Thumbnail Image URL (Cloudflare R2 or /path)
+                        </label>
+                        <R2ImageUploadButton
+                          enabled={r2UploadEnabled}
+                          folder="projects"
+                          slugHint={form.slug || form.title}
+                          onUploaded={(url) => {
+                            setPreviewFailed(false);
+                            setForm((p) => ({ ...p, image_url: url }));
+                            setToast({
+                              tone: "success",
+                              message:
+                                "Thumbnail uploaded to R2. Remember to save project.",
+                            });
+                          }}
+                          onError={(message) =>
+                            setToast({ tone: "error", message })
+                          }
+                        />
+                      </div>
                       <input
                         id="proj-image"
                         value={form.image_url}
@@ -857,16 +889,26 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
                       )}
                     </div>
                   </div>
-                  <div className="flex h-32 w-full items-center justify-center overflow-hidden border border-white/10 bg-ink">
+                  <div className="relative flex h-32 w-full items-center justify-center overflow-hidden border border-white/10 bg-ink">
                     {form.image_url && !previewFailed ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={form.image_url}
-                        alt="Thumbnail preview"
-                        referrerPolicy="no-referrer"
-                        onError={() => setPreviewFailed(true)}
-                        className="h-full w-full object-cover"
-                      />
+                      <>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={form.image_url}
+                          alt="Thumbnail preview"
+                          referrerPolicy="no-referrer"
+                          onError={() => setPreviewFailed(true)}
+                          className="h-full w-full object-cover"
+                        />
+                        {!form.featured &&
+                          hasIllustrationDisclaimer(
+                            form.supporting_meta.labels.artworkDisclaimer,
+                          ) && (
+                            <span className="pointer-events-none absolute bottom-1.5 left-1.5 border border-white/15 bg-ink/80 px-1.5 py-0.5 font-mono text-[8px] tracking-[0.08em] text-white/85 uppercase backdrop-blur-sm">
+                              {ILLUSTRATION_DISCLAIMER_LABEL}
+                            </span>
+                          )}
+                      </>
                     ) : (
                       <span className="px-2 text-center font-mono text-[10px] text-white/40">
                         No image
@@ -875,7 +917,7 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
                   </div>
                 </div>
 
-                {/* Publish & Featured Switches */}
+                {/* Publish, Featured & Thumbnail Disclaimer Switches */}
                 <div className="flex flex-wrap gap-6 border-t border-white/10 pt-5">
                   <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-white/85">
                     <input
@@ -903,6 +945,37 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
                     />
                     <span>Featured flagship project (replaces current)</span>
                   </label>
+
+                  {!form.featured && (
+                    <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-white/85">
+                      <input
+                        type="checkbox"
+                        checked={hasIllustrationDisclaimer(
+                          form.supporting_meta.labels.artworkDisclaimer,
+                        )}
+                        onChange={(e) =>
+                          setForm((p) => ({
+                            ...p,
+                            supporting_meta: {
+                              ...p.supporting_meta,
+                              labels: {
+                                ...p.supporting_meta.labels,
+                                artworkDisclaimer:
+                                  resolveIllustrationDisclaimer(
+                                    e.target.checked,
+                                  ),
+                              },
+                            },
+                          }))
+                        }
+                        className="size-4 accent-accent"
+                      />
+                      <span>
+                        Illustration thumbnail (show &ldquo;Illustration only&rdquo;
+                        badge)
+                      </span>
+                    </label>
+                  )}
                 </div>
 
                 {/* Conditional Role Metadata */}
@@ -1254,7 +1327,7 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
                           className={INPUT_CLASS}
                         />
                       </div>
-                      <div>
+                      <div className="sm:col-span-2">
                         <label htmlFor="sm-link" className={LABEL_CLASS}>
                           Link Text
                         </label>
@@ -1273,31 +1346,6 @@ export function ProjectsManager({ initialProjects }: ProjectsManagerProps) {
                               },
                             }))
                           }
-                          className={INPUT_CLASS}
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="sm-disclaimer" className={LABEL_CLASS}>
-                          Artwork Disclaimer (optional)
-                        </label>
-                        <input
-                          id="sm-disclaimer"
-                          value={
-                            form.supporting_meta.labels.artworkDisclaimer ?? ""
-                          }
-                          onChange={(e) =>
-                            setForm((p) => ({
-                              ...p,
-                              supporting_meta: {
-                                ...p.supporting_meta,
-                                labels: {
-                                  ...p.supporting_meta.labels,
-                                  artworkDisclaimer: e.target.value,
-                                },
-                              },
-                            }))
-                          }
-                          placeholder="Illustration only"
                           className={INPUT_CLASS}
                         />
                       </div>

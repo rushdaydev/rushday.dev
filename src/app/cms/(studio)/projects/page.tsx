@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import { AlertCircle } from "lucide-react";
 import { ProjectsManager } from "@/components/cms/ProjectsManager";
+import { isR2Configured } from "@/lib/cms/r2";
 import { getCmsProjects } from "@/lib/content-repository";
 
 async function ProjectsContent() {
   const { projects, error } = await getCmsProjects();
+  const r2UploadEnabled = isR2Configured();
 
   return (
     <div className="space-y-6">
@@ -17,7 +19,10 @@ async function ProjectsContent() {
           <span className="font-mono text-xs">{error}</span>
         </div>
       )}
-      <ProjectsManager initialProjects={projects} />
+      <ProjectsManager
+        initialProjects={projects}
+        r2UploadEnabled={r2UploadEnabled}
+      />
     </div>
   );
 }

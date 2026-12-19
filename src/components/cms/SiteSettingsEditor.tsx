@@ -6,10 +6,12 @@ import type { SiteSettings } from "@/lib/content.type";
 import { updateSiteSettingsAction } from "@/app/cms/actions";
 import { hasUnsavedChanges } from "@/lib/cms/quickWins";
 import { CmsToast, type ToastState } from "./CmsToast";
+import { R2ImageUploadButton } from "./R2ImageUploadButton";
 import { useUnsavedGuard } from "./useUnsavedGuard";
 
 type SiteSettingsEditorProps = {
   initialSettings: SiteSettings;
+  r2UploadEnabled?: boolean;
 };
 
 type SectionTab = "profile" | "hero" | "about" | "work" | "skills" | "contact";
@@ -30,6 +32,7 @@ const LABEL_CLASS = "block text-xs font-medium text-white/80";
 
 export function SiteSettingsEditor({
   initialSettings,
+  r2UploadEnabled = false,
 }: SiteSettingsEditorProps) {
   const [activeTab, setActiveTab] = useState<SectionTab>("profile");
   const [form, setForm] = useState<SiteSettings>(initialSettings);
@@ -491,9 +494,29 @@ export function SiteSettingsEditor({
 
             <div className="grid gap-6 border-t border-white/10 pt-6 md:grid-cols-[1fr_140px]">
               <div>
-                <label htmlFor="about-avatar" className={LABEL_CLASS}>
-                  Portrait URL or R2 Object Key
-                </label>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label htmlFor="about-avatar" className={LABEL_CLASS}>
+                    Portrait URL or R2 Object Key
+                  </label>
+                  <R2ImageUploadButton
+                    enabled={r2UploadEnabled}
+                    folder="media"
+                    slugHint="avatar"
+                    onUploaded={(url) => {
+                      setAvatarError(false);
+                      setForm((p) => ({
+                        ...p,
+                        about: { ...p.about, avatarUrl: url },
+                      }));
+                      setToast({
+                        tone: "success",
+                        message:
+                          "Portrait uploaded to R2. Remember to Save & Publish.",
+                      });
+                    }}
+                    onError={(message) => setToast({ tone: "error", message })}
+                  />
+                </div>
                 <input
                   id="about-avatar"
                   value={form.about.avatarUrl}
